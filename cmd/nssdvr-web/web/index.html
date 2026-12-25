@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NSS DVR</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b0c0e; color: #d6d8dc;
+    font: 13px/1.4 system-ui, sans-serif; }
+  header { display: flex; gap: 16px; align-items: center; padding: 6px 12px;
+    background: #15171b; border-bottom: 1px solid #23262c; min-height: 36px; flex-wrap: wrap; }
+  header b { font-weight: 600; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #c0392b; display: inline-block; margin-right: 6px; }
+  .dot.ok { background: #27ae60; }
+  .muted { color: #8a8f98; }
+  .spacer { flex: 1; }
+  button { background: #23262c; color: inherit; border: 1px solid #33373e; border-radius: 4px;
+    padding: 3px 10px; cursor: pointer; font: inherit; }
+  button:hover { background: #2c3037; }
+  .seg button { border-radius: 0; }
+  .seg button:first-child { border-radius: 4px 0 0 4px; }
+  .seg button:last-child { border-radius: 0 4px 4px 0; border-left: none; }
+  .seg button.on { background: #2f6fd6; border-color: #2f6fd6; color: #fff; }
+  .tile .meta .q { font-weight: 600; color: #fff; }
+  #app { display: flex; flex-direction: column; height: 100%; }
+  #view { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: auto; }
+  #tabs { display: flex; gap: 2px; }
+  #tabs button.on { background: #2f6fd6; border-color: #2f6fd6; color: #fff; }
+  #alert { color: #ff5a4d; font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; flex: 1 1 100%; }
+  .livebar { display: flex; gap: 16px; align-items: center; padding: 4px 12px; }
+  .placeholder { padding: 24px; color: #8a8f98; }
+  #grid { display: grid; gap: 4px; padding: 4px; flex: 1; min-height: 0; }
+  .tile { position: relative; background: #000; overflow: hidden; cursor: pointer; min-height: 0; }
+  .tile canvas { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .tile .label { position: absolute; left: 8px; top: 6px; padding: 2px 8px; border-radius: 3px;
+    background: rgba(0,0,0,.55); font-weight: 600; letter-spacing: .02em; }
+  .tile .meta { position: absolute; right: 8px; top: 6px; padding: 2px 8px; border-radius: 3px;
+    background: rgba(0,0,0,.55); font-variant-numeric: tabular-nums; color: #b8bcc4; }
+  .tile .msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: #8a8f98; pointer-events: none; }
+  .tile.hidden { display: none; }
+  .settings-tabs, .seg.settings-tabs { margin: 8px 12px 0; }
+  .settings-page, .adv-body { padding: 8px 12px 24px; }
+  .adv-body { padding-top: 8px; }
+  .group { border: 1px solid #23262c; border-radius: 6px; padding: 8px 12px; margin: 10px 0; max-width: 1100px; }
+  .group h3 { margin: 0 0 6px; font-size: 14px; }
+  .group h4 { margin: 10px 0 4px; font-size: 13px; color: #b8bcc4; }
+  .frow { display: flex; gap: 8px; align-items: center; padding: 2px 0; flex-wrap: wrap; }
+  .flabel { min-width: 200px; }
+  .fpath { color: #6b7078; font-size: 10px; }
+  .fgrid .frow .flabel { min-width: 220px; }
+  .ferr { color: #ff5a4d; font-size: 12px; }
+  input[type=text], input[type=number], select { background: #15171b; color: inherit; border: 1px solid #33373e;
+    border-radius: 3px; padding: 2px 6px; font: inherit; }
+  input:disabled, select:disabled { opacity: .55; cursor: not-allowed; }
+  .savebar { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
+  .status.ok, .ok { color: #3ecf6e; } .status.err, .err { color: #ff5a4d; }
+  .status.warn { color: #f0b429; font-weight: 600; } .status.info { color: #8a8f98; }
+  .ptable { border-collapse: collapse; } .ptable th, .ptable td { padding: 2px 6px; text-align: left; font-weight: normal; }
+  .ptable td .flabel { display: none; } .ptable th { color: #8a8f98; }
+  .ptable input[type=text] { width: 70px; }
+  .adv details { margin: 4px 0; } .adv summary { cursor: pointer; padding: 2px 0; }
+  .adv .frow { padding-left: 16px; } .adv .flabel { min-width: 260px; }
+  .adv .ro { color: #b8bcc4; }
+  .motion-grid { margin: 6px 0; }
+  .mg-stage { position: relative; width: 480px; max-width: 100%; aspect-ratio: 352 / 240; margin: 6px 0; background: #000; }
+  .mg-stage canvas { object-fit: fill; }
+  .mg-stage .tile { position: absolute; inset: 0; }
+  .mg-over { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); touch-action: none; user-select: none; }
+  .mg-cell { border: 1px solid rgba(255,255,255,.25); }
+  .mg-cell.on { background: rgba(255,60,40,.4); }
+  .cal { display: grid; grid-template-columns: repeat(7, 38px); gap: 2px; margin: 6px 0; }
+  .cal .dow { color: #8a8f98; text-align: center; font-size: 11px; }
+  .cal button.day { padding: 6px 0; text-align: center; }
+  .cal button.day.has { background: #1f5f3a; border-color: #27ae60; color: #fff; font-weight: 600; }
+  .cal button.day.sel { outline: 2px solid #2f6fd6; }
+  .rec-top, .rec-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 4px 12px; }
+  .dl-help { padding: 0 12px 8px; font-size: 12px; }
+  .rec-page { padding: 4px 0 24px; }
+  .tl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 8px; padding: 4px 12px; align-items: center; max-width: 1100px; }
+  .tl .bar { position: relative; height: 18px; background: #15171b; border: 1px solid #33373e; cursor: pointer; }
+  .tl .seg-rec { position: absolute; top: 0; bottom: 0; background: #27ae60; opacity: .8; pointer-events: none; }
+  .tl .seg-rec.ev { background: #e0a030; }
+  .tl .cursor { position: absolute; top: -2px; bottom: -2px; width: 2px; background: #fff; pointer-events: none; }
+  .tl .ticks { color: #6b7078; font-size: 10px; display: flex; justify-content: space-between; grid-column: 2; }
+  #recgrid { display: grid; gap: 4px; padding: 4px 12px; max-width: 1100px; }
+  #recgrid .tile { aspect-ratio: 16 / 9; cursor: default; }
+  .warn-banner { background: #5a1a14; color: #fff; border: 1px solid #ff5a4d; font-weight: 600; padding: 8px 12px; margin: 8px 12px 0; display: flex; gap: 12px; align-items: center; justify-content: space-between; white-space: pre-wrap; }
+  .modal-back { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; z-index: 10; }
+  .modal { background: #15171b; border: 1px solid #33373e; border-radius: 6px; padding: 16px 20px; max-width: 420px; }
+  .modal-btns { display: flex; gap: 8px; justify-content: flex-end; }
+  .modal-input { width: 100%; box-sizing: border-box; margin: 0 0 12px; }
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <span><span id="dot" class="dot"></span><b>NSS DVR</b></span>
+  <nav id="tabs">
+    <button data-tab="live">Live</button><button data-tab="recordings">Recordings</button>
+    <button data-tab="settings">Settings</button><button data-tab="log">Log</button>
+  </nav>
+  <span id="state" class="muted">connecting…</span>
+  <span id="alert" style="display:none"></span>
+</header>
+<main id="view"></main>
+</div>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

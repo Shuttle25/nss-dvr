@@ -1,0 +1,573 @@
+[preserve_limit]
+  none
+  12 hours
+  1 day
+  2 days
+  3 days
+  4 days
+  5 days
+  6 days
+  1 week
+  2 weeks
+  3 weeks
+  4 weeks
+  30 days
+[/preserve_limit]
+[record_scale_00]
+  cif div4
+  cif div2
+  cif div1
+  hd1 div4
+  hd1 div2
+  hd1 div1
+  fd1 div4
+  fd1 div2
+  fd1 div1
+  960h div4
+  960h div2
+  960h div1
+  720p div4
+  720p div2
+  720p div1
+  1080p div4
+  1080p div2
+  1080p div1
+  auto
+[/record_scale_00]
+[record_scale_01]
+  cif div4
+  cif div2
+  cif div1
+  hd1 div4
+  hd1 div2
+  hd1 div1
+  fd1 div4
+  fd1 div2
+  fd1 div1
+  960h div4
+  960h div2
+  960h div1
+  720p div4
+  720p div2
+  720p div1
+  1080p div4
+  1080p div2
+  1080p div1
+  auto
+[/record_scale_01]
+[record_scale_02]
+  cif div4
+  cif div2
+  cif div1
+  hd1 div4
+  hd1 div2
+  hd1 div1
+  fd1 div4
+  fd1 div2
+  fd1 div1
+  960h div4
+  960h div2
+  960h div1
+  720p div4
+  720p div2
+  720p div1
+  1080p div4
+  1080p div2
+  1080p div1
+  auto
+[/record_scale_02]
+[record_scale_03]
+  cif div4
+  cif div2
+  cif div1
+  hd1 div4
+  hd1 div2
+  hd1 div1
+  fd1 div4
+  fd1 div2
+  fd1 div1
+  960h div4
+  960h div2
+  960h div1
+  720p div4
+  720p div2
+  720p div1
+  1080p div4
+  1080p div2
+  1080p div1
+  auto
+[/record_scale_03]
+[cif div4]
+  off
+  1 fps
+  2 fps
+  3 fps
+  4 fps
+  5 fps
+  7 fps
+[/cif div4]
+[cif div2]
+  off
+  1 fps
+  2 fps
+  3 fps
+  4 fps
+  5 fps
+  7 fps
+  10 fps
+  15 fps
+[/cif div2]
+[cif div1]
+  off
+  1 fps
+  2 fps
+  3 fps
+  4 fps
+  5 fps
+  7 fps
+  10 fps
+  15 fps
+  30 fps
+[/cif div1]
+[hd1 div4]
+  off
+  1 fps
+  2 fps
+  3 fps
+  4 fps
+  5 fps
+  7 fps
+[/hd1 div4]
+[hd1 div2]
+  off
+  1 fps
+  2 fps
+  3 fps
+  4 fps
+  5 fps
+  7 fps
+  10 fps
+  15 fps
+[/hd1 div2]
+[hd1 div1]
+  off
+  1 fps
+  2 fps
+  3 fps
+  4 fps
+  5 fps
+  7 fps
+  10 fps
+  15 fps
+  30 fps
+[/hd1 div1]
+[fd1 div4]
+  off
+  1 fps
+  2 fps
+  3 fps
+  4 fps
+  5 fps
+  7 fps
+[/fd1 div4]
+[fd1 div2]
+  off
+  1 fps
+  2 fps
+  3 fps
+  4 fps
+  5 fps
+  7 fps
+  10 fps
+  15 fps
+[/fd1 div2]
+[fd1 div1]
+  off
+  1 fps
+  2 fps
+  3 fps
+  4 fps
+  5 fps
+  7 fps
+  10 fps
+  15 fps
+  30 fps
+[/fd1 div1]
+[960h div4]
+  off
+  1 fps
+  2 fps
+  3 fps
+  4 fps
+  5 fps
+  7 fps
+[/960h div4]
+[960h div2]
+  off
+  1 fps
+  2 fps
+  3 fps
+  4 fps
+  5 fps
+  7 fps
+  10 fps
+  15 fps
+[/960h div2]
+[960h div1]
+  off
+  1 fps
+  2 fps
+  3 fps
+  4 fps
+  5 fps
+  7 fps
+  10 fps
+  15 fps
+  30 fps
+[/960h div1]
+[720p div4]
+  off
+  1 fps
+  2 fps
+  3 fps
+  4 fps
+  5 fps
+  7 fps
+[/720p div4]
+[720p div2]
+  off
+  1 fps
+  2 fps
+  3 fps
+  4 fps
+  5 fps
+  7 fps
+  10 fps
+  15 fps
+[/720p div2]
+[720p div1]
+  off
+  1 fps
+  2 fps
+  3 fps
+  4 fps
+  5 fps
+  7 fps
+  10 fps
+  15 fps
+  30 fps
+[/720p div1]
+[1080p div4]
+  off
+  1 fps
+  2 fps
+  3 fps
+  4 fps
+  5 fps
+  7 fps
+[/1080p div4]
+[1080p div2]
+  off
+  1 fps
+  2 fps
+  3 fps
+  4 fps
+  5 fps
+  7 fps
+  10 fps
+  15 fps
+[/1080p div2]
+[1080p div1]
+  off
+  1 fps
+  2 fps
+  3 fps
+  4 fps
+  5 fps
+  7 fps
+  10 fps
+  15 fps
+  30 fps
+[/1080p div1]
+[auto]
+  off
+  1 fps
+  2 fps
+  3 fps
+  4 fps
+  5 fps
+  7 fps
+  10 fps
+  15 fps
+  30 fps
+[/auto]
+[ipcam_scale]
+  off
+  1080p 15fps
+  720p 30fps
+  cif
+  d1
+  720p
+  sxga
+  1080p
+[/ipcam_scale]
+[resolution]
+  cif
+  hd1
+  fd1
+  960h
+  vga
+  720p
+  sxga
+  1080p
+  1440p
+  3mp
+  4mp
+  qvga
+  sxgam
+[/resolution]
+[audio_mode]
+  off
+  on
+[/audio_mode]
+[quality]
+  low
+  middle
+  high
+  super
+[/quality]
+[use_channel]
+  01
+  02
+  03
+  04
+[/use_channel]
+<system>
+  video_count: 4
+  sd_video_count: 4
+  hd_video_count: 0
+  min_pre_record: 1
+  max_pre_record: 5
+  step_pre_record: 1
+  min_post_record: 5
+  max_post_record: 300
+  step_post_record: 5
+  on_record: off
+</system>
+<general>
+  schedule_use: false
+  bootup_record: true
+  overwrite: true
+  preserve_limit: 30 days
+  pre_record_time: 5
+  post_record_time: 10
+  dual_record: false
+</general>
+<multi_enc>
+  enc_cost_sum: 2560
+  record_scale_00: auto
+  record_scale_01: auto
+  record_scale_02: auto
+  record_scale_03: auto
+  record_scale_04: off
+  record_scale_05: off
+  record_scale_06: off
+  record_scale_07: off
+  record_scale_08: off
+  record_scale_09: off
+  record_scale_10: off
+  record_scale_11: off
+  record_scale_12: off
+  record_scale_13: off
+  record_scale_14: off
+  record_scale_15: off
+  custom_scale_00: b22,
+  custom_scale_01: b22,
+  custom_scale_02: b22,
+  custom_scale_03: b22,
+  custom_scale_04: b00,
+  custom_scale_05: b00,
+  custom_scale_06: b00,
+  custom_scale_07: b00,
+  custom_scale_08: b00,
+  custom_scale_09: b00,
+  custom_scale_10: b00,
+  custom_scale_11: b00,
+  custom_scale_12: b00,
+  custom_scale_13: b00,
+  custom_scale_14: b00,
+  custom_scale_15: b00,
+  ipcam_scale: off
+</multi_enc>
+<mode_00>
+  <channel_00>
+    normal_use: false
+    event_use: false
+    resolution: fd1
+    audio_mode: off
+    normal_fps: 7 fps
+    normal_quality: super
+    event_fps: off
+    event_quality: super
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </channel_00>
+  <channel_01>
+    normal_use: false
+    event_use: false
+    resolution: fd1
+    audio_mode: off
+    normal_fps: 7 fps
+    normal_quality: super
+    event_fps: off
+    event_quality: super
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </channel_01>
+  <channel_02>
+    normal_use: false
+    event_use: false
+    resolution: fd1
+    audio_mode: off
+    normal_fps: 7 fps
+    normal_quality: super
+    event_fps: off
+    event_quality: super
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </channel_02>
+  <channel_03>
+    normal_use: false
+    event_use: false
+    resolution: fd1
+    audio_mode: off
+    normal_fps: off
+    normal_quality: super
+    event_fps: off
+    event_quality: super
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </channel_03>
+</mode_00>
+<mode_01>
+  <channel_00>
+    normal_use: false
+    event_use: false
+    resolution: fd1
+    audio_mode: off
+    normal_fps: 7 fps
+    normal_quality: high
+    event_fps: off
+    event_quality: super
+    <event_source>
+      alarm_flag: 
+      motion_flag: 01,
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </channel_00>
+  <channel_01>
+    normal_use: false
+    event_use: false
+    resolution: fd1
+    audio_mode: off
+    normal_fps: 7 fps
+    normal_quality: high
+    event_fps: off
+    event_quality: super
+    <event_source>
+      alarm_flag: 
+      motion_flag: 02,
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </channel_01>
+  <channel_02>
+    normal_use: false
+    event_use: false
+    resolution: fd1
+    audio_mode: off
+    normal_fps: 7 fps
+    normal_quality: high
+    event_fps: off
+    event_quality: super
+    <event_source>
+      alarm_flag: 
+      motion_flag: 03,
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </channel_02>
+  <channel_03>
+    normal_use: false
+    event_use: false
+    resolution: fd1
+    audio_mode: off
+    normal_fps: off
+    normal_quality: high
+    event_fps: off
+    event_quality: super
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </channel_03>
+</mode_01>

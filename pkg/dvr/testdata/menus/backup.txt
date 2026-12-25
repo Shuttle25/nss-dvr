@@ -1,0 +1,52 @@
+[device]
+  none
+  ftp
+[/device]
+[use_channel]
+  01
+  02
+  03
+  04
+[/use_channel]
+[select]
+  all data
+  event only
+[/select]
+[connect]
+  regular
+  passive
+[/connect]
+[type]
+  all
+  system
+  network
+  event
+  vloss
+  flash
+  custom
+[/type]
+<automatic>
+  device: none
+  use_ch_flag: 01,02,03,04,
+  select: all data
+  range_enable: false
+  range_begin_hour: 0
+  range_begin_min: 0
+  range_end_hour: 23
+  range_end_min: 59
+</automatic>
+<ftp>
+  server_domain: 
+  server_port: 21
+  connect: passive
+  authentication: false
+  user_id: 
+  password: 
+  path: TESTDVR1
+</ftp>
+<log>
+  device: NONE
+  type: all
+  begin_time: none
+  end_time: none
+</log>

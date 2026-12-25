@@ -1,0 +1,115 @@
+[border_color]
+  white
+  blue
+  black
+  darkgray
+  gray
+[/border_color]
+[fill_color]
+  white
+  blue
+  black
+  darkgray
+  gray
+[/fill_color]
+[osd_align]
+  underscan
+  overscan
+[/osd_align]
+[split_mode]
+  4ch
+[/split_mode]
+[device]
+  main
+[/device]
+[main]
+  1ch
+  4ch
+[/main]
+[seq_mode]
+  switch
+  shift
+  event
+[/seq_mode]
+[split_mode]
+  4ch
+[/split_mode]
+[use_channel]
+  01
+  02
+  03
+  04
+[/use_channel]
+<system>
+  video_count: 4
+  min_dwell_time: 1
+  max_dwell_time: 30
+  step_dwell_time: 1
+</system>
+<general>
+  show_status_bar: true
+  show_camera_no: true
+  show_camera_title: true
+  show_camera_resolution: true
+  show_camera_ip_info: true
+  border_color: white
+  fill_color: gray
+  osd_align: underscan
+  disp_mode_flag: 4ch,
+</general>
+<sequence>
+  <device_00>
+    dwell_time: 5
+    seq_mode: switch
+    split_mode: 1ch
+    use_ch_flag: 01,02,03,
+    event_dwell_time: 5
+    event_unlimited: false
+  </device_00>
+</sequence>
+<event>
+  <channel_00>
+    alarm_flag: 
+    motion_flag: 
+    vloss_flag: 
+    system_flag: 
+    use_sched: false
+    begin_hour: 0
+    begin_minute: 0
+    end_hour: 0
+    end_minute: 0
+  </channel_00>
+  <channel_01>
+    alarm_flag: 
+    motion_flag: 
+    vloss_flag: 
+    system_flag: 
+    use_sched: false
+    begin_hour: 0
+    begin_minute: 0
+    end_hour: 0
+    end_minute: 0
+  </channel_01>
+  <channel_02>
+    alarm_flag: 
+    motion_flag: 
+    vloss_flag: 
+    system_flag: 
+    use_sched: false
+    begin_hour: 0
+    begin_minute: 0
+    end_hour: 0
+    end_minute: 0
+  </channel_02>
+  <channel_03>
+    alarm_flag: 
+    motion_flag: 
+    vloss_flag: 
+    system_flag: 
+    use_sched: false
+    begin_hour: 0
+    begin_minute: 0
+    end_hour: 0
+    end_minute: 0
+  </channel_03>
+</event>

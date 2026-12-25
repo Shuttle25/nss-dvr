@@ -1,0 +1,593 @@
+[vga_resolution]
+  800x600
+  1024x768
+  1280x720
+  1280x1024
+  1920x1080i
+  1920x1080p
+[/vga_resolution]
+[keypad_baud]
+  2400
+  4800
+  9600
+  19200
+  38400
+  57600
+  115200
+[/keypad_baud]
+[ptz_event_delay]
+  off
+  1 sec
+  2 sec
+  3 sec
+  4 sec
+  5 sec
+[/ptz_event_delay]
+[alarm_out_delay]
+  off
+  1 sec
+  2 sec
+  3 sec
+  4 sec
+  5 sec
+[/alarm_out_delay]
+[alarm_act_duration]
+  unlimited
+  1 sec
+  5 sec
+  10 sec
+  30 sec
+  1 min
+  5 min
+  10 min
+[/alarm_act_duration]
+[input]
+  off
+  nc
+  no
+[/input]
+[type]
+  off
+  nc
+  no
+[/type]
+[method]
+  event
+  manual
+[/method]
+[use_channel]
+  01
+  02
+  03
+  04
+[/use_channel]
+[ptz_cmd]
+  none
+  goto
+  tour
+[/ptz_cmd]
+[use_channel]
+  01
+  02
+  03
+  04
+[/use_channel]
+[audio_map]
+  off
+  01
+  02
+  03
+  04
+[/audio_map]
+[keypad_model]
+  NONE
+  DEFAULT
+  KEYPAD II
+[/keypad_model]
+[extend_device]
+  
+[/extend_device]
+<system>
+  video_count: 4
+  audio_count: 4
+  alarm_in_count: 4
+  alarm_out_count: 1
+</system>
+<general>
+  vga_resolution: 800x600
+  hdmi_auto_detect: 1
+  audio_map_00: 01
+  audio_map_01: 02
+  audio_map_02: 03
+  audio_map_03: 04
+  keypad_model: NONE
+  keypad_baud: 9600
+  extend_device: 
+  ptz_event_delay: off
+  alarm_out_delay: off
+  alarm_act_duration: unlimited
+  expand_osd_size: false
+</general>
+<alarm>
+  input_00: no
+  input_01: no
+  input_02: no
+  input_03: no
+  <input_sched_00>
+    use: false
+    begin_hour: 0
+    begin_minute: 0
+    end_hour: 0
+    end_minute: 0
+  </input_sched_00>
+  <input_sched_01>
+    use: false
+    begin_hour: 0
+    begin_minute: 0
+    end_hour: 0
+    end_minute: 0
+  </input_sched_01>
+  <input_sched_02>
+    use: false
+    begin_hour: 0
+    begin_minute: 0
+    end_hour: 0
+    end_minute: 0
+  </input_sched_02>
+  <input_sched_03>
+    use: false
+    begin_hour: 0
+    begin_minute: 0
+    end_hour: 0
+    end_minute: 0
+  </input_sched_03>
+  <input_sched_04>
+    use: false
+    begin_hour: 0
+    begin_minute: 0
+    end_hour: 0
+    end_minute: 0
+  </input_sched_04>
+  <input_sched_05>
+    use: false
+    begin_hour: 0
+    begin_minute: 0
+    end_hour: 0
+    end_minute: 0
+  </input_sched_05>
+  <input_sched_06>
+    use: false
+    begin_hour: 0
+    begin_minute: 0
+    end_hour: 0
+    end_minute: 0
+  </input_sched_06>
+  <input_sched_07>
+    use: false
+    begin_hour: 0
+    begin_minute: 0
+    end_hour: 0
+    end_minute: 0
+  </input_sched_07>
+  <input_sched_08>
+    use: false
+    begin_hour: 0
+    begin_minute: 0
+    end_hour: 0
+    end_minute: 0
+  </input_sched_08>
+  <input_sched_09>
+    use: false
+    begin_hour: 0
+    begin_minute: 0
+    end_hour: 0
+    end_minute: 0
+  </input_sched_09>
+  <input_sched_10>
+    use: false
+    begin_hour: 0
+    begin_minute: 0
+    end_hour: 0
+    end_minute: 0
+  </input_sched_10>
+  <input_sched_11>
+    use: false
+    begin_hour: 0
+    begin_minute: 0
+    end_hour: 0
+    end_minute: 0
+  </input_sched_11>
+  <input_sched_12>
+    use: false
+    begin_hour: 0
+    begin_minute: 0
+    end_hour: 0
+    end_minute: 0
+  </input_sched_12>
+  <input_sched_13>
+    use: false
+    begin_hour: 0
+    begin_minute: 0
+    end_hour: 0
+    end_minute: 0
+  </input_sched_13>
+  <input_sched_14>
+    use: false
+    begin_hour: 0
+    begin_minute: 0
+    end_hour: 0
+    end_minute: 0
+  </input_sched_14>
+  <input_sched_15>
+    use: false
+    begin_hour: 0
+    begin_minute: 0
+    end_hour: 0
+    end_minute: 0
+  </input_sched_15>
+  <output_00>
+    type: off
+    method: event
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </output_00>
+  <output_01>
+    type: off
+    method: event
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </output_01>
+  <output_02>
+    type: off
+    method: event
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </output_02>
+  <output_03>
+    type: off
+    method: event
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </output_03>
+  <buzzer>
+    use: off
+    method: event
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </buzzer>
+</alarm>
+<ptz_event>
+  <list_00>
+    channel: 0
+    active_cmd: none
+    active_param: 0
+    inactive_cmd: none
+    inactive_param: 0
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </list_00>
+  <list_01>
+    channel: 0
+    active_cmd: none
+    active_param: 0
+    inactive_cmd: none
+    inactive_param: 0
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </list_01>
+  <list_02>
+    channel: 0
+    active_cmd: none
+    active_param: 0
+    inactive_cmd: none
+    inactive_param: 0
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </list_02>
+  <list_03>
+    channel: 0
+    active_cmd: none
+    active_param: 0
+    inactive_cmd: none
+    inactive_param: 0
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </list_03>
+  <list_04>
+    channel: 0
+    active_cmd: none
+    active_param: 0
+    inactive_cmd: none
+    inactive_param: 0
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </list_04>
+  <list_05>
+    channel: 0
+    active_cmd: none
+    active_param: 0
+    inactive_cmd: none
+    inactive_param: 0
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </list_05>
+  <list_06>
+    channel: 0
+    active_cmd: none
+    active_param: 0
+    inactive_cmd: none
+    inactive_param: 0
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </list_06>
+  <list_07>
+    channel: 0
+    active_cmd: none
+    active_param: 0
+    inactive_cmd: none
+    inactive_param: 0
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </list_07>
+  <list_08>
+    channel: 0
+    active_cmd: none
+    active_param: 0
+    inactive_cmd: none
+    inactive_param: 0
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </list_08>
+  <list_09>
+    channel: 0
+    active_cmd: none
+    active_param: 0
+    inactive_cmd: none
+    inactive_param: 0
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </list_09>
+  <list_10>
+    channel: 0
+    active_cmd: none
+    active_param: 0
+    inactive_cmd: none
+    inactive_param: 0
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </list_10>
+  <list_11>
+    channel: 0
+    active_cmd: none
+    active_param: 0
+    inactive_cmd: none
+    inactive_param: 0
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </list_11>
+  <list_12>
+    channel: 0
+    active_cmd: none
+    active_param: 0
+    inactive_cmd: none
+    inactive_param: 0
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </list_12>
+  <list_13>
+    channel: 0
+    active_cmd: none
+    active_param: 0
+    inactive_cmd: none
+    inactive_param: 0
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </list_13>
+  <list_14>
+    channel: 0
+    active_cmd: none
+    active_param: 0
+    inactive_cmd: none
+    inactive_param: 0
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </list_14>
+  <list_15>
+    channel: 0
+    active_cmd: none
+    active_param: 0
+    inactive_cmd: none
+    inactive_param: 0
+    <event_source>
+      alarm_flag: 
+      motion_flag: 
+      vloss_flag: 
+      system_flag: 
+      use_sched: false
+      begin_hour: 0
+      begin_minute: 0
+      end_hour: 0
+      end_minute: 0
+    </event_source>
+  </list_15>
+</ptz_event>

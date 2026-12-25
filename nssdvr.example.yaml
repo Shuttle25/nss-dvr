@@ -1,0 +1,30 @@
+# Copy to ~/.nssdvr.yaml and edit. Command-line flags override these values.
+# Keep this file private: it holds the DVR password and the remote login hash.
+
+# --- DVR connection ---
+host: 192.168.1.100        # DVR address (required)
+port: 7000                 # DVR HTTP port
+username: admin            # factory default
+password: "000000"         # factory default - change it on the DVR
+
+# --- nssdvr-web ---
+# Local listener: full rights, no login. Keep it on localhost
+# (WebCodecs needs localhost or HTTPS).
+listen: 127.0.0.1:8090
+
+# Remote listener: login required, risky settings are refused. Point your
+# tunnel or reverse proxy at it. It only starts when remote_password_hash is set.
+remote_listen: 127.0.0.1:8091
+# bcrypt hash of the remote password. Generate it with:
+#   nssdvr-web -hash-password
+# remote_password_hash: "$2a$10$..."
+
+# Where config backups, the audit log and temporary clips are kept.
+# data_dir: /home/you/.local/share/nssdvr   # default is ~/.local/share/nssdvr (no ~ expansion in this file)
+# How many automatic DVR config backups to keep (oldest are deleted).
+backups_keep: 50
+
+# Optional display names by 0-based channel; override the titles set on the DVR.
+# cameras:
+#   0: Front door
+#   1: Driveway

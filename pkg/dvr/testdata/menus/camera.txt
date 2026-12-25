@@ -1,0 +1,413 @@
+[eq_state]
+  off
+  1
+  2
+  3
+  4
+  5
+  6
+  auto
+[/eq_state]
+[baud]
+  2400
+  4800
+  9600
+  19200
+  38400
+  57600
+  115200
+[/baud]
+[protocol]
+  pnc1k
+  onvif
+[/protocol]
+[connect_type]
+  pnp
+  ip
+  domain
+[/connect_type]
+[live_stream_type]
+  auto
+  main
+  sub
+[/live_stream_type]
+[resolution]
+  d1
+  720p
+  sxga
+  1080p
+  3mp
+  4mp
+[/resolution]
+[quality]
+  low
+  middle
+  high
+  super
+[/quality]
+[fps]
+  1 fps
+  2 fps
+  3 fps
+  4 fps
+  5 fps
+  8 fps
+  10 fps
+  15 fps
+  30 fps
+  off
+[/fps]
+[interface]
+  none
+  eth0 base
+  eth1 base
+  eth1 pnp
+  eth1 bcdma
+[/interface]
+<system>
+  video_count: 4
+  min_brightness: 0
+  max_brightness: 100
+  step_brightness: 1
+  min_contrast: 0
+  max_contrast: 100
+  step_contrast: 1
+  min_color: 0
+  max_color: 100
+  step_color: 1
+  min_saturation: 0
+  max_saturation: 100
+  step_saturation: 1
+  min_motion_level: 1
+  max_motion_level: 20
+  step_motion_level: 1
+  motion_gird: 8x8
+  motion_grid_ratio_x: 4,6,6,6,6,6,6,4
+  motion_grid_ratio_y: 3,4,4,4,4,4,4,3
+  privilege_ch: 0000000f
+  max_camera_name_length: 20
+  ch_vfmt[00]: afhd
+  ch_vfmt[01]: afhd
+  ch_vfmt[02]: afhd
+  ch_vfmt[03]: none
+</system>
+[ptz_model]
+  NONE
+  Pelco, D
+  RVT, EZ
+  Pelco, P
+  HITRON, FASTRAX 2/2E
+  GE, CyberDome
+  BOSCH, AutoDome
+  AD, DeltaDome
+  Merit Lilin, PIH-7x00
+  Apromedia, AP-8777x
+  LG, MultixE Cam
+  LG, MultixE Dome
+  BBV, Protocol V2
+  Videotrec
+  D-MAX, PTZ PROTOCOL
+  ELMO, PTC-400C
+  Pelco, Coaxitron Menu
+  Pelco, Coaxitron PTZ
+[/ptz_model]
+<channel_00>
+  preview: true
+  brightness: 50
+  contrast: 50
+  color: 50
+  saturation: 50
+  motion_level: 10
+  motion_area0: 00000000
+  motion_area1: 00000000
+  motion_area2: 00000000
+  motion_area3: 00000000
+  motion_area4: 00000000
+  motion_area5: 00000000
+  motion_area6: 00000000
+  motion_area7: 00000000
+  mosaic_area0: 00000000
+  mosaic_area1: 00000000
+  mosaic_area2: 00000000
+  mosaic_area3: 00000000
+  mosaic_area4: 00000000
+  mosaic_area5: 00000000
+  mosaic_area6: 00000000
+  mosaic_area7: 00000000
+  mosaic_info_000: 00000000
+  mosaic_info_001: 00000000
+  mosaic_info_002: 00000000
+  mosaic_info_003: 00000000
+  mosaic_info_004: 00000000
+  mosaic_info_005: 00000000
+  mosaic_info_006: 00000000
+  mosaic_info_007: 00000000
+  mosaic_info_010: 00000000
+  mosaic_info_011: 00000000
+  mosaic_info_012: 00000000
+  mosaic_info_013: 00000000
+  mosaic_info_014: 00000000
+  mosaic_info_015: 00000000
+  mosaic_info_016: 00000000
+  mosaic_info_017: 00000000
+  mosaic_info_020: 00000000
+  mosaic_info_021: 00000000
+  mosaic_info_022: 00000000
+  mosaic_info_023: 00000000
+  mosaic_info_024: 00000000
+  mosaic_info_025: 00000000
+  mosaic_info_026: 00000000
+  mosaic_info_027: 00000000
+  mosaic_info_030: 00000000
+  mosaic_info_031: 00000000
+  mosaic_info_032: 00000000
+  mosaic_info_033: 00000000
+  mosaic_info_034: 00000000
+  mosaic_info_035: 00000000
+  mosaic_info_036: 00000000
+  mosaic_info_037: 00000000
+  title: CAM 1
+  eq_state: 1
+</channel_00>
+<channel_01>
+  preview: true
+  brightness: 50
+  contrast: 55
+  color: 50
+  saturation: 50
+  motion_level: 10
+  motion_area0: 00000000
+  motion_area1: 00000000
+  motion_area2: 00000000
+  motion_area3: 00000000
+  motion_area4: 00000000
+  motion_area5: 00000000
+  motion_area6: 00000000
+  motion_area7: 00000000
+  mosaic_area0: 00000000
+  mosaic_area1: 00000000
+  mosaic_area2: 00000000
+  mosaic_area3: 00000000
+  mosaic_area4: 00000000
+  mosaic_area5: 00000000
+  mosaic_area6: 00000000
+  mosaic_area7: 00000000
+  mosaic_info_000: 00000000
+  mosaic_info_001: 00000000
+  mosaic_info_002: 00000000
+  mosaic_info_003: 00000000
+  mosaic_info_004: 00000000
+  mosaic_info_005: 00000000
+  mosaic_info_006: 00000000
+  mosaic_info_007: 00000000
+  mosaic_info_010: 00000000
+  mosaic_info_011: 00000000
+  mosaic_info_012: 00000000
+  mosaic_info_013: 00000000
+  mosaic_info_014: 00000000
+  mosaic_info_015: 00000000
+  mosaic_info_016: 00000000
+  mosaic_info_017: 00000000
+  mosaic_info_020: 00000000
+  mosaic_info_021: 00000000
+  mosaic_info_022: 00000000
+  mosaic_info_023: 00000000
+  mosaic_info_024: 00000000
+  mosaic_info_025: 00000000
+  mosaic_info_026: 00000000
+  mosaic_info_027: 00000000
+  mosaic_info_030: 00000000
+  mosaic_info_031: 00000000
+  mosaic_info_032: 00000000
+  mosaic_info_033: 00000000
+  mosaic_info_034: 00000000
+  mosaic_info_035: 00000000
+  mosaic_info_036: 00000000
+  mosaic_info_037: 00000000
+  title: CAM 2
+  eq_state: 1
+</channel_01>
+<channel_02>
+  preview: true
+  brightness: 50
+  contrast: 50
+  color: 50
+  saturation: 50
+  motion_level: 10
+  motion_area0: 00000000
+  motion_area1: 00000000
+  motion_area2: 00000000
+  motion_area3: 00000000
+  motion_area4: 00000000
+  motion_area5: 00000000
+  motion_area6: 00000000
+  motion_area7: 00000000
+  mosaic_area0: 00000000
+  mosaic_area1: 00000000
+  mosaic_area2: 00000000
+  mosaic_area3: 00000000
+  mosaic_area4: 00000000
+  mosaic_area5: 00000000
+  mosaic_area6: 00000000
+  mosaic_area7: 00000000
+  mosaic_info_000: 00000000
+  mosaic_info_001: 00000000
+  mosaic_info_002: 00000000
+  mosaic_info_003: 00000000
+  mosaic_info_004: 00000000
+  mosaic_info_005: 00000000
+  mosaic_info_006: 00000000
+  mosaic_info_007: 00000000
+  mosaic_info_010: 00000000
+  mosaic_info_011: 00000000
+  mosaic_info_012: 00000000
+  mosaic_info_013: 00000000
+  mosaic_info_014: 00000000
+  mosaic_info_015: 00000000
+  mosaic_info_016: 00000000
+  mosaic_info_017: 00000000
+  mosaic_info_020: 00000000
+  mosaic_info_021: 00000000
+  mosaic_info_022: 00000000
+  mosaic_info_023: 00000000
+  mosaic_info_024: 00000000
+  mosaic_info_025: 00000000
+  mosaic_info_026: 00000000
+  mosaic_info_027: 00000000
+  mosaic_info_030: 00000000
+  mosaic_info_031: 00000000
+  mosaic_info_032: 00000000
+  mosaic_info_033: 00000000
+  mosaic_info_034: 00000000
+  mosaic_info_035: 00000000
+  mosaic_info_036: 00000000
+  mosaic_info_037: 00000000
+  title: CAM 3
+  eq_state: 1
+</channel_02>
+<channel_03>
+  preview: true
+  brightness: 50
+  contrast: 50
+  color: 50
+  saturation: 50
+  motion_level: 10
+  motion_area0: 00000000
+  motion_area1: 00000000
+  motion_area2: 00000000
+  motion_area3: 00000000
+  motion_area4: 00000000
+  motion_area5: 00000000
+  motion_area6: 00000000
+  motion_area7: 00000000
+  mosaic_area0: 00000000
+  mosaic_area1: 00000000
+  mosaic_area2: 00000000
+  mosaic_area3: 00000000
+  mosaic_area4: 00000000
+  mosaic_area5: 00000000
+  mosaic_area6: 00000000
+  mosaic_area7: 00000000
+  mosaic_info_000: 00000000
+  mosaic_info_001: 00000000
+  mosaic_info_002: 00000000
+  mosaic_info_003: 00000000
+  mosaic_info_004: 00000000
+  mosaic_info_005: 00000000
+  mosaic_info_006: 00000000
+  mosaic_info_007: 00000000
+  mosaic_info_010: 00000000
+  mosaic_info_011: 00000000
+  mosaic_info_012: 00000000
+  mosaic_info_013: 00000000
+  mosaic_info_014: 00000000
+  mosaic_info_015: 00000000
+  mosaic_info_016: 00000000
+  mosaic_info_017: 00000000
+  mosaic_info_020: 00000000
+  mosaic_info_021: 00000000
+  mosaic_info_022: 00000000
+  mosaic_info_023: 00000000
+  mosaic_info_024: 00000000
+  mosaic_info_025: 00000000
+  mosaic_info_026: 00000000
+  mosaic_info_027: 00000000
+  mosaic_info_030: 00000000
+  mosaic_info_031: 00000000
+  mosaic_info_032: 00000000
+  mosaic_info_033: 00000000
+  mosaic_info_034: 00000000
+  mosaic_info_035: 00000000
+  mosaic_info_036: 00000000
+  mosaic_info_037: 00000000
+  title: CAM 4
+  eq_state: 1
+</channel_03>
+<ptz_00>
+  id: 1
+  model: Pelco, Coaxitron Menu
+  baud: 9600
+  <group_00>
+      count: 0
+  </group_00>
+  <group_01>
+      count: 0
+  </group_01>
+  <group_02>
+      count: 0
+  </group_02>
+  <group_03>
+      count: 0
+  </group_03>
+</ptz_00>
+<ptz_01>
+  id: 2
+  model: Pelco, Coaxitron Menu
+  baud: 9600
+  <group_00>
+      count: 0
+  </group_00>
+  <group_01>
+      count: 0
+  </group_01>
+  <group_02>
+      count: 0
+  </group_02>
+  <group_03>
+      count: 0
+  </group_03>
+</ptz_01>
+<ptz_02>
+  id: 3
+  model: Pelco, Coaxitron Menu
+  baud: 9600
+  <group_00>
+      count: 0
+  </group_00>
+  <group_01>
+      count: 0
+  </group_01>
+  <group_02>
+      count: 0
+  </group_02>
+  <group_03>
+      count: 0
+  </group_03>
+</ptz_02>
+<ptz_03>
+  id: 4
+  model: Pelco, Coaxitron Menu
+  baud: 9600
+  <group_00>
+      count: 0
+  </group_00>
+  <group_01>
+      count: 0
+  </group_01>
+  <group_02>
+      count: 0
+  </group_02>
+  <group_03>
+      count: 0
+  </group_03>
+</ptz_03>

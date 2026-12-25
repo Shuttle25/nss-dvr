@@ -1,0 +1,22 @@
+# Built binaries
+/nssdvr
+/nssdvr-web
+/nssdvr-gui
+
+# Site-private data: never publish
+/backups/
+/private/
+nssdvr.yaml
+.nssdvr.yaml
+*.dat
+/pkg/dvr/testdata/live_0007_6frames.bin
+/.superpowers/
+node_modules/
+/cmd/nssdvr-gui/build/
+/cmd/nssdvr-gui/nssdvr-gui
+/cmd/nssdvr-gui/frontend/dist/*
+!/cmd/nssdvr-gui/frontend/dist/.gitkeep
+
+# headless check screenshots
+shot.png
+*.png.tmp

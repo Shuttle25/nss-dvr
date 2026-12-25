@@ -1,0 +1,1644 @@
+[net_config]
+  static
+  dhcp
+[/net_config]
+[band_width]
+  unlimited
+  4 kbps
+  8 kbps
+  16 kbps
+  32 kbps
+  64 kbps
+  128 kbps
+  256 kbps
+  512 kbps
+  1 mbps
+  2 mbps
+  4 mbps
+  8 mbps
+  16 mbps
+  32 mbps
+  64 mbps
+[/band_width]
+[stream_mode]
+  dual
+  optimized
+[/stream_mode]
+[scale]
+  cif div4
+[/scale]
+[quality]
+  low
+  middle
+  high
+  super
+[/quality]
+[access_host_mode]
+  off
+  deny
+  allowed
+[/access_host_mode]
+[use]
+  off
+  default
+  smtp
+[/use]
+[event_send_period]
+  immed
+  10 min
+  1 hour
+  1 day
+[/event_send_period]
+[log_send_period]
+  1 day
+  1 week
+[/log_send_period]
+[use_channel]
+  01
+  02
+  03
+  04
+[/use_channel]
+[retry_count]
+  none
+  1
+  2
+  3
+  4
+  5
+  unlimited
+[/retry_count]
+[conn_type]
+  normal
+  ssl
+  tls
+[/conn_type]
+[sec_level]
+  noauthnopriv
+  authnopriv
+[/sec_level]
+[auth_protocol]
+  md5
+  sha
+[/auth_protocol]
+[ddns_use]
+  off
+  default
+  dyndns
+  noip
+  duhyun
+[/ddns_use]
+[type]
+  none
+  gcm
+  apns
+[/type]
+[use_channel]
+  01
+  02
+  03
+  04
+[/use_channel]
+[week]
+  sun
+  mon
+  tue
+  wed
+  thu
+  fri
+  sat
+  custom
+[/week]
+<system>
+  video_count: 4
+</system>
+<ethernet>
+  config: static
+  ip_addr: 192.0.2.10
+  netmask: 255.255.255.0
+  gateway: 192.0.2.1
+  dns_primary: 0.0.0.0
+  dns_secondary: 0.0.0.0
+</ethernet>
+<dhcpd>
+  use: false
+  ip_begin: 0.0.0.0
+  ip_end: 0.0.0.0
+</dhcpd>
+<general>
+  access_port: 7000
+  band_width: unlimited
+  ping_block: false
+  scan_block: false
+  stream_mode: optimized
+  scale: cif div4
+  quality: super
+  access_host_mode: off
+  easy_connection: true
+  twoway_enable: false
+  snmp_use: false
+  rtsp_server: false
+  pppoe_user_id: 
+  pppoe_password: 
+</general>
+<email>
+  use: off
+  event_send_period: immed
+  log_send_period: 1 day
+  <event_source>
+    alarm_flag: 
+    motion_flag: 
+    vloss_flag: 
+    system_flag: 
+    use_sched: false
+    begin_hour: 0
+    begin_minute: 0
+    end_hour: 0
+    end_minute: 0
+  </event_source>
+  retry_count: none
+  send_log: false
+  attach_picture: false
+  <address_00>
+    data: 
+  </address_00>
+  <address_01>
+    data: 
+  </address_01>
+  <address_02>
+    data: 
+  </address_02>
+  <address_03>
+    data: 
+  </address_03>
+  <address_04>
+    data: 
+  </address_04>
+  <address_05>
+    data: 
+  </address_05>
+  attach_picture_use: true
+</email>
+<smtp>
+  server_domain: 
+  server_port: 25
+  authentication: false
+  user_id: 
+  password: 
+  conn_type: normal
+  <send_address>
+    data: 
+  </send_address>
+</smtp>
+<snmp>
+  <snmp_list_00>
+    version: 0
+    sec_level: noauthnopriv
+    auth_protocol: md5
+    community: 
+    password: 
+  </snmp_list_00>
+  <snmp_list_01>
+    version: 0
+    sec_level: noauthnopriv
+    auth_protocol: md5
+    community: 
+    password: 
+  </snmp_list_01>
+  <snmp_list_02>
+    version: 0
+    sec_level: noauthnopriv
+    auth_protocol: md5
+    community: 
+    password: 
+  </snmp_list_02>
+  <snmp_list_03>
+    version: 0
+    sec_level: noauthnopriv
+    auth_protocol: md5
+    community: 
+    password: 
+  </snmp_list_03>
+  <snmp_list_04>
+    version: 0
+    sec_level: noauthnopriv
+    auth_protocol: md5
+    community: 
+    password: 
+  </snmp_list_04>
+  <snmp_list_05>
+    version: 0
+    sec_level: noauthnopriv
+    auth_protocol: md5
+    community: 
+    password: 
+  </snmp_list_05>
+  <snmp_list_06>
+    version: 0
+    sec_level: noauthnopriv
+    auth_protocol: md5
+    community: 
+    password: 
+  </snmp_list_06>
+  <snmp_list_07>
+    version: 0
+    sec_level: noauthnopriv
+    auth_protocol: md5
+    community: 
+    password: 
+  </snmp_list_07>
+</snmp>
+<snmp_trap>
+  use: false
+  version: 0
+  community: 
+  host: 0.0.0.0
+</snmp_trap>
+<ddns>
+  use: off
+  domain: 
+  user_id: 
+  password: 
+</ddns>
+<access>
+  <list_00>
+    use: false
+    ip_addr: 0.0.0.0
+    netmask: 32
+  </list_00>
+  <list_01>
+    use: false
+    ip_addr: 0.0.0.0
+    netmask: 32
+  </list_01>
+  <list_02>
+    use: false
+    ip_addr: 0.0.0.0
+    netmask: 32
+  </list_02>
+  <list_03>
+    use: false
+    ip_addr: 0.0.0.0
+    netmask: 32
+  </list_03>
+  <list_04>
+    use: false
+    ip_addr: 0.0.0.0
+    netmask: 32
+  </list_04>
+  <list_05>
+    use: false
+    ip_addr: 0.0.0.0
+    netmask: 32
+  </list_05>
+  <list_06>
+    use: false
+    ip_addr: 0.0.0.0
+    netmask: 32
+  </list_06>
+  <list_07>
+    use: false
+    ip_addr: 0.0.0.0
+    netmask: 32
+  </list_07>
+  <list_08>
+    use: false
+    ip_addr: 0.0.0.0
+    netmask: 32
+  </list_08>
+  <list_09>
+    use: false
+    ip_addr: 0.0.0.0
+    netmask: 32
+  </list_09>
+  <list_10>
+    use: false
+    ip_addr: 0.0.0.0
+    netmask: 32
+  </list_10>
+  <list_11>
+    use: false
+    ip_addr: 0.0.0.0
+    netmask: 32
+  </list_11>
+  <list_12>
+    use: false
+    ip_addr: 0.0.0.0
+    netmask: 32
+  </list_12>
+  <list_13>
+    use: false
+    ip_addr: 0.0.0.0
+    netmask: 32
+  </list_13>
+  <list_14>
+    use: false
+    ip_addr: 0.0.0.0
+    netmask: 32
+  </list_14>
+  <list_15>
+    use: false
+    ip_addr: 0.0.0.0
+    netmask: 32
+  </list_15>
+</access>
+<push_00>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_00>
+<push_01>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_01>
+<push_02>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_02>
+<push_03>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_03>
+<push_04>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_04>
+<push_05>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_05>
+<push_06>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_06>
+<push_07>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_07>
+<push_08>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_08>
+<push_09>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_09>
+<push_10>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_10>
+<push_11>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_11>
+<push_12>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_12>
+<push_13>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_13>
+<push_14>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_14>
+<push_15>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_15>
+<push_16>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_16>
+<push_17>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_17>
+<push_18>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_18>
+<push_19>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_19>
+<push_20>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_20>
+<push_21>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_21>
+<push_22>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_22>
+<push_23>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_23>
+<push_24>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_24>
+<push_25>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_25>
+<push_26>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_26>
+<push_27>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_27>
+<push_28>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_28>
+<push_29>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_29>
+<push_30>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_30>
+<push_31>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_31>
+<push_32>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_32>
+<push_33>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_33>
+<push_34>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_34>
+<push_35>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_35>
+<push_36>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_36>
+<push_37>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_37>
+<push_38>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_38>
+<push_39>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_39>
+<push_40>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_40>
+<push_41>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_41>
+<push_42>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_42>
+<push_43>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_43>
+<push_44>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_44>
+<push_45>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_45>
+<push_46>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_46>
+<push_47>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_47>
+<push_48>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_48>
+<push_49>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_49>
+<push_50>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_50>
+<push_51>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_51>
+<push_52>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_52>
+<push_53>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_53>
+<push_54>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_54>
+<push_55>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_55>
+<push_56>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_56>
+<push_57>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_57>
+<push_58>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_58>
+<push_59>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_59>
+<push_60>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_60>
+<push_61>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_61>
+<push_62>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_62>
+<push_63>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_63>
+<push_64>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_64>
+<push_65>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_65>
+<push_66>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_66>
+<push_67>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_67>
+<push_68>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_68>
+<push_69>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_69>
+<push_70>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_70>
+<push_71>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_71>
+<push_72>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_72>
+<push_73>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_73>
+<push_74>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_74>
+<push_75>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_75>
+<push_76>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_76>
+<push_77>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_77>
+<push_78>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_78>
+<push_79>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_79>
+<push_80>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_80>
+<push_81>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_81>
+<push_82>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_82>
+<push_83>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_83>
+<push_84>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_84>
+<push_85>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_85>
+<push_86>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_86>
+<push_87>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_87>
+<push_88>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_88>
+<push_89>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_89>
+<push_90>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_90>
+<push_91>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_91>
+<push_92>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_92>
+<push_93>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_93>
+<push_94>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_94>
+<push_95>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_95>
+<push_96>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_96>
+<push_97>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_97>
+<push_98>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_98>
+<push_99>
+  type: none
+  device_id: 
+  app_name: 
+  extra_key: 
+  motion_channels: 
+  video_loss_channels: 
+  alarm_in_channels: 
+  system_event_flags: 
+  start_time: none
+  end_time: none
+  week: 
+</push_99>

@@ -1,0 +1,235 @@
+[auto_logout]
+  off
+  1 min
+  3 min
+  5 min
+  10 min
+  30 min
+  60 min
+  120 min
+[/auto_logout]
+[use_channel]
+  01
+  02
+  03
+  04
+[/use_channel]
+[privilege_net_access]
+  off
+  system
+  custom
+[/privilege_net_access]
+<system>
+  video_count: 4
+  on_record: off
+</system>
+[time_zone_data]
+  GMT+00:00 (Standard)
+  GMT+00:00 (European DST)
+  GMT+00:00 (Standard)
+  GMT+01:00 (Standard)
+  GMT+01:00 (European DST)
+  GMT+01:00 (Namibian DST)
+  GMT+02:00 (Standard)
+  GMT+02:00 (Zion DST)
+  GMT+02:00 (Lebanese DST)
+  GMT+02:00 (European DST)
+  GMT+02:00 (Jordanian DST)
+  GMT+03:00 (Standard)
+  GMT+03:30 (Iranian DST)
+  GMT+04:00 (Standard)
+  GMT+04:00 (Azerbaijanian DST)
+  GMT+04:30 (Standard)
+  GMT+05:00 (Standard)
+  GMT+05:30 (Standard)
+  GMT+05:45 (Standard)
+  GMT+06:00 (Standard)
+  GMT+06:30 (Standard)
+  GMT+07:00 (Standard)
+  GMT+08:00 (Standard)
+  GMT+09:00 (Standard)
+  GMT+09:30 (Standard)
+  GMT+09:30 (Australian DST)
+  GMT+10:00 (Standard)
+  GMT+10:00 (Australian DST)
+  GMT+11:00 (Standard)
+  GMT+12:00 (Standard)
+  GMT+12:00 (New Zealand DST)
+  GMT+13:00 (Standard)
+  GMT-01:00 (Standard)
+  GMT-01:00 (European DST)
+  GMT-02:00 (Standard)
+  GMT-03:00 (Standard)
+  GMT-03:00 (European DST)
+  GMT-03:00 (Brazilian DST)
+  GMT-03:00 (Uruguayan DST)
+  GMT-04:00 (Standard)
+  GMT-04:00 (Chilian DST)
+  GMT-04:00 (US DST)
+  GMT-04:30 (Standard)
+  GMT-05:00 (Standard)
+  GMT-05:00 (US DST)
+  GMT-06:00 (Standard)
+  GMT-06:00 (Mexican DST)
+  GMT-06:00 (US DST)
+  GMT-07:00 (Standard)
+  GMT-07:00 (Mexican DST)
+  GMT-07:00 (US DST)
+  GMT-08:00 (Standard)
+  GMT-08:00 (US DST)
+  GMT-08:00 (Mexican DST)
+  GMT-09:00 (Standard)
+  GMT-09:00 (US DST)
+  GMT-10:00 (Standard)
+  GMT-11:00 (Standard)
+[/time_zone_data]
+<general>
+  control_id: 0
+  host_alias: 
+  key_tone: true
+  pb_deinterlace: true
+  auto_logout: off
+  smart_monitor: true
+  key_sense: 1
+</general>
+<account>
+  <user_00>
+    user_name: user1
+    activate: false
+    privilege_pb: false
+    privilege_ptz: false
+    privilege_backup: false
+    privilege_config: false
+    privilege_rec_stop: false
+    privilege_shutdown: false
+    privilege_ch_flag: 01,02,03,04,
+    privilege_net_access: off
+  </user_00>
+  <user_01>
+    user_name: user2
+    activate: false
+    privilege_pb: false
+    privilege_ptz: false
+    privilege_backup: false
+    privilege_config: false
+    privilege_rec_stop: false
+    privilege_shutdown: false
+    privilege_ch_flag: 01,02,03,04,
+    privilege_net_access: off
+  </user_01>
+  <user_02>
+    user_name: user3
+    activate: false
+    privilege_pb: false
+    privilege_ptz: false
+    privilege_backup: false
+    privilege_config: false
+    privilege_rec_stop: false
+    privilege_shutdown: false
+    privilege_ch_flag: 01,02,03,04,
+    privilege_net_access: off
+  </user_02>
+  <user_03>
+    user_name: user4
+    activate: false
+    privilege_pb: false
+    privilege_ptz: false
+    privilege_backup: false
+    privilege_config: false
+    privilege_rec_stop: false
+    privilege_shutdown: false
+    privilege_ch_flag: 01,02,03,04,
+    privilege_net_access: off
+  </user_03>
+  <user_04>
+    user_name: user5
+    activate: false
+    privilege_pb: false
+    privilege_ptz: false
+    privilege_backup: false
+    privilege_config: false
+    privilege_rec_stop: false
+    privilege_shutdown: false
+    privilege_ch_flag: 01,02,03,04,
+    privilege_net_access: off
+  </user_04>
+  <user_05>
+    user_name: user6
+    activate: false
+    privilege_pb: false
+    privilege_ptz: false
+    privilege_backup: false
+    privilege_config: false
+    privilege_rec_stop: false
+    privilege_shutdown: false
+    privilege_ch_flag: 01,02,03,04,
+    privilege_net_access: off
+  </user_05>
+  <user_06>
+    user_name: user7
+    activate: false
+    privilege_pb: false
+    privilege_ptz: false
+    privilege_backup: false
+    privilege_config: false
+    privilege_rec_stop: false
+    privilege_shutdown: false
+    privilege_ch_flag: 01,02,03,04,
+    privilege_net_access: off
+  </user_06>
+  <user_07>
+    user_name: user8
+    activate: false
+    privilege_pb: false
+    privilege_ptz: false
+    privilege_backup: false
+    privilege_config: false
+    privilege_rec_stop: false
+    privilege_shutdown: false
+    privilege_ch_flag: 01,02,03,04,
+    privilege_net_access: off
+  </user_07>
+  <user_08>
+    user_name: user9
+    activate: false
+    privilege_pb: false
+    privilege_ptz: false
+    privilege_backup: false
+    privilege_config: false
+    privilege_rec_stop: false
+    privilege_shutdown: false
+    privilege_ch_flag: 01,02,03,04,
+    privilege_net_access: off
+  </user_08>
+  <user_09>
+    user_name: user10
+    activate: false
+    privilege_pb: false
+    privilege_ptz: false
+    privilege_backup: false
+    privilege_config: false
+    privilege_rec_stop: false
+    privilege_shutdown: false
+    privilege_ch_flag: 01,02,03,04,
+    privilege_net_access: off
+  </user_09>
+</account>
+<info>
+  model_desc: H.264 FHD Pro 4CH
+  hostname: TESTDVR1
+  mac: 02:00:00:00:00:01
+  ip_addr: 192.0.2.10
+  port: 7000
+  stream_disk_size: 0 MB
+  stream_disk_stream_count: 0
+  stream_disk_mirror_count: 0
+  stream_disk_spare_count: 0
+</info>
+<time>
+  time_zone_data: GMT+00:00 (Standard)
+  date_order: yyyy/mm/dd
+  ntp_sync: false
+  ntp_server: 
+  date: 2026/12/25
+  time: 07:40:44
+</time>
