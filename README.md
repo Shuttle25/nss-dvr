@@ -223,3 +223,19 @@ cd cmd/nssdvr-gui && wails build -tags webkit2_41
 
 - Never commit `~/.nssdvr.yaml`, config backups, or footage; `.gitignore` excludes them.
 - Change the DVR's factory password and set a strong remote password.
+
+## License
+
+Copyright (C) 2026 Al.
+
+This program is free software: you can redistribute it and/or modify it under the
+terms of the GNU Affero General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later version
+(AGPL-3.0-or-later). See [LICENSE](LICENSE).
+
+If you run a modified version as a network service, the AGPL requires you to offer
+its source code to the users of that service.
+
+Versions published before 2026-12-30 (up to commit `7fa4f0d`) were released under
+the MIT license; copies obtained under those terms keep them.
+
