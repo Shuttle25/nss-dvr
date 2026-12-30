@@ -24,9 +24,14 @@ import (
 	"time"
 )
 
-// RecordingRefusal is what the fake answers to a store while recording and
-// RefuseWhileRecording is set. The real wording is unconfirmed.
-const RecordingRefusal = "The DVR's setup is currently being accessed, or is recording at this time."
+// RecordingRefusal is the body the fake answers (with HTTP 406) to a store
+// while its setup is locked, or while recording and RefuseWhileRecording is
+// set. The locked-setup answer is verified on the device (2026-12-30); that
+// recording gives the same answer is an assumption until tested with an HDD.
+const RecordingRefusal = "Current OSD Setup Entered"
+
+// RecordStartOK is the device's body for an accepted RecordStart (sic).
+const RecordStartOK = "RecordStart Commnad Process Success"
 
 // Username and Password are the credentials the fake accepts.
 const (
@@ -60,6 +65,16 @@ type DVR struct {
 	IgnoreRecordStart    bool              // RecordStart answers 200 but recording stays off
 	FailRecordStop       bool              // RecordStop stops recording, then answers 500
 	DropStoreKey         string            // a store silently ignores this dotted key
+	// HDD: status reports a working hard disk. Note: with HDD false a plain
+	// RecordStart still turns Recording on (older tests rely on it); set
+	// NoDiskStartLocks to get the device's real no-disk behaviour.
+	HDD         bool
+	Monitors    []string // StreamType of every monitor.cgi request, in order
+	SetupLocked bool     // every store answers 406 RecordingRefusal
+	// NoDiskStartLocks mimics what the device did on 2026-12-30: RecordStart
+	// without an HDD answered 200 RecordStartOK, recording stayed off, and
+	// every later store was refused until a power cycle (SetupLocked).
+	NoDiskStartLocks bool
 	// OnRequest, when set, sees every request first (before Down is checked),
 	// without the lock held; it may Lock and change fields.
 	OnRequest func(r *http.Request)
@@ -238,7 +253,15 @@ func (d *DVR) serve(w http.ResponseWriter, r *http.Request) {
 	case "/pdr_config.dat":
 		io.WriteString(w, configXML)
 	case "/status.cgi":
-		io.WriteString(w, statusText)
+		d.Lock()
+		hdd := d.HDD
+		d.Unlock()
+		if hdd {
+			io.WriteString(w, strings.Replace(strings.Replace(statusText, "HardDiskOK: NO", "HardDiskOK: YES", 1),
+				"TotalHddSize: 0G", "TotalHddSize: 931G", 1))
+		} else {
+			io.WriteString(w, statusText)
+		}
 	case "/control.cgi":
 		d.control(w, r)
 	case "/monitor.cgi":
@@ -273,7 +296,8 @@ func (d *DVR) info(w http.ResponseWriter, r *http.Request) {
 		}
 		d.Stores = append(d.Stores, Store{Section: sec, Values: form})
 		d.Calls = append(d.Calls, "store:"+sec)
-		if d.Recording && d.RefuseWhileRecording {
+		if d.SetupLocked || (d.Recording && d.RefuseWhileRecording) {
+			w.WriteHeader(http.StatusNotAcceptable)
 			io.WriteString(w, RecordingRefusal)
 			return
 		}
@@ -356,15 +380,27 @@ func (d *DVR) control(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusInternalServerError)
 	case r.Method == http.MethodPost && cmd == "RecordStart" && d.IgnoreRecordStart:
 		d.Calls = append(d.Calls, "control:"+cmd)
+	case r.Method == http.MethodPost && cmd == "RecordStart" && d.NoDiskStartLocks && !d.HDD:
+		d.Calls = append(d.Calls, "control:"+cmd)
+		d.Controls = append(d.Controls, cmd)
+		d.SetupLocked = true
+		io.WriteString(w, RecordStartOK)
 	case r.Method == http.MethodPost && cmd == "RecordStop" && d.FailRecordStop:
 		d.Recording = false
 		d.Controls = append(d.Controls, cmd)
 		d.Calls = append(d.Calls, "control:"+cmd)
 		w.WriteHeader(http.StatusInternalServerError)
+	case r.Method == http.MethodPost && cmd == "RecordStop" && !d.Recording:
+		d.Controls = append(d.Controls, cmd)
+		d.Calls = append(d.Calls, "control:"+cmd)
+		w.WriteHeader(http.StatusNotModified) // device: stopping while stopped
 	case r.Method == http.MethodPost && (cmd == "RecordStart" || cmd == "RecordStop"):
 		d.Recording = cmd == "RecordStart"
 		d.Controls = append(d.Controls, cmd)
 		d.Calls = append(d.Calls, "control:"+cmd)
+		if cmd == "RecordStart" {
+			io.WriteString(w, RecordStartOK)
+		}
 	default:
 		w.WriteHeader(http.StatusBadRequest)
 	}
@@ -375,6 +411,7 @@ func (d *DVR) control(w http.ResponseWriter, r *http.Request) {
 func (d *DVR) monitor(w http.ResponseWriter, r *http.Request) {
 	d.Lock()
 	live := d.Live
+	d.Monitors = append(d.Monitors, r.URL.Query().Get("StreamType"))
 	d.Unlock()
 	const hdrLen = 0x478
 	if len(live) < hdrLen {

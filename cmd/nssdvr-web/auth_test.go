@@ -264,3 +264,26 @@ func TestRemoteFramingHeaders(t *testing.T) {
 		t.Errorf("%d %v", w.Code, w.Header())
 	}
 }
+
+// R23: a remote user must not learn a hidden credential by naming it in
+// base (conflict answer) or changes ("unchanged" answer).
+func TestRemoteCannotProbeSecrets(t *testing.T) {
+	s, f := testServer(t)
+	h := newMux(s, RoleRemote)
+	c := login(t, h)
+	for _, body := range []string{
+		`{"base":{"camera.admin_password":"guess"},"changes":{"general.post_record_time":"15"}}`,
+		`{"base":{"camera.admin_password":""},"changes":{"general.post_record_time":"15"}}`,
+		`{"changes":{"general.post_record_time":"15","general.ftp_passwd":"guess"}}`,
+	} {
+		w := do(h, "POST", "/api/settings/record", body, jsonHdr, c)
+		if w.Code != http.StatusForbidden || strings.Contains(w.Body.String(), `"dvr"`) {
+			t.Errorf("%s: %d %s", body, w.Code, w.Body)
+		}
+	}
+	f.Lock()
+	defer f.Unlock()
+	if len(f.Stores) != 0 {
+		t.Fatalf("stores: %v", f.Stores)
+	}
+}

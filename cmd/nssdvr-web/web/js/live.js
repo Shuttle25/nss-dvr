@@ -1,23 +1,30 @@
 import { createTile, readFrames } from "./player.js";
 import { defaultQuality } from "./api.js";
+import { QualityPrefs, summarize } from "./quality.js";
 
 const tiles = new Map();     // ch -> tile state
 let root = null, grid = null, info = null;
 let solo = null;             // ch shown alone, or null for the grid
 let active = 0;              // open /stream fetches (for tests)
-let chosen = localStorage.getItem("quality");   // the user's pick, or null
-let quality = chosen || defaultQuality(null, location.hostname);   // grid quality
+// Each camera has its own quality (remembered per camera); the toolbar sets all.
+const prefs = new QualityPrefs(localStorage, defaultQuality(null, location.hostname));
 
-function effectiveQ(t) { return solo === t.ch ? "main" : quality; }   // enlarged camera => High
+function effectiveQ(t) { return solo === t.ch ? "main" : prefs.get(t.ch); }   // enlarged camera => High
 function applyQuality() {
-  root.querySelector("#qLow").classList.toggle("on", quality === "sub");
-  root.querySelector("#qHigh").classList.toggle("on", quality === "main");
+  const all = summarize([...tiles.keys()].map(ch => prefs.get(ch)));
+  root.querySelector("#qLow").classList.toggle("on", all === "sub");
+  root.querySelector("#qHigh").classList.toggle("on", all === "main");
+  root.querySelector("#qMixed").style.display = all === "mixed" ? "" : "none";
   for (const t of tiles.values()) {
+    const pref = prefs.get(t.ch);
+    t.qL.classList.toggle("on", pref === "sub");
+    t.qH.classList.toggle("on", pref === "main");
     const q = effectiveQ(t);
     if (t.q !== q) { t.q = q; if (t.abort) t.abort.abort(); }   // runStream reconnects with the new quality
   }
 }
-function setQuality(q) { chosen = quality = q; localStorage.setItem("quality", q); applyQuality(); }
+function setQuality(q) { prefs.setAll([...tiles.keys()], q); applyQuality(); }
+function setTileQuality(ch, q) { prefs.set(ch, q); applyQuality(); }
 
 function layout() {
   const visible = [...tiles.values()].filter(t => solo === null || t.ch === solo);
@@ -49,8 +56,19 @@ function makeTile(ch, name) {
   pt.ch = ch; pt.abort = null; pt.stopped = false;
   pt.el.onclick = () => toggleSolo(ch);
   pt.el.ondblclick = toggleFullscreen;
+  // meta = stats text + this camera's L|H switch (built once: onInfo only updates text)
+  pt.meta.innerHTML = `<span class="stats"></span><span class="seg tq" title="This camera: Low = little data, High = full detail">` +
+    `<button class="tqL">L</button><button class="tqH">H</button></span>`;
+  pt.stats = pt.meta.querySelector(".stats");
+  pt.qL = pt.meta.querySelector(".tqL");
+  pt.qH = pt.meta.querySelector(".tqH");
+  for (const [b, q] of [[pt.qL, "sub"], [pt.qH, "main"]]) {
+    b.onclick = e => { e.stopPropagation(); setTileQuality(ch, q); };   // not "enlarge"
+    b.ondblclick = e => e.stopPropagation();
+  }
   pt.q = effectiveQ(pt);
   tiles.set(ch, pt);
+  applyQuality();
   runStream(pt);
   return pt;
 }
@@ -81,10 +99,7 @@ async function runStream(t) {
 // onInfo is called by the shell with each /api/info result.
 export function onInfo(i) {
   info = i;
-  if (!chosen && defaultQuality(info, location.hostname) !== quality) {
-    quality = defaultQuality(info, location.hostname);
-    if (root) applyQuality();
-  }
+  prefs.setDefault(defaultQuality(info, location.hostname));   // remote => Low for cameras not picked
   if (!root) return;
   for (const ch of info.channels || []) {
     const t = tiles.get(ch) || makeTile(ch, (info.names || [])[ch]);
@@ -93,9 +108,11 @@ export function onInfo(i) {
     const s = (((info.streams || {})[t.q] || {}).stats || {})[ch];
     const res = t.canvas.width ? `${t.canvas.width}×${t.canvas.height}` : "";
     const rate = s ? ` · ${s.fps.toFixed(0)} fps · ${(s.kbps * 8 / 1024).toFixed(2)} Mbit/s` : "";
-    t.meta.innerHTML = `<span class="q">${t.q === "main" ? "HIGH" : "LOW"}</span> ${res}${rate}${t.dropped ? " · drops " + t.dropped : ""}`;
+    const enlarged = solo === ch && prefs.get(ch) === "sub" ? " (enlarged)" : "";
+    t.stats.innerHTML = `<span class="q">${t.q === "main" ? "HIGH" : "LOW"}</span>${enlarged} ${res}${rate}${t.dropped ? " · drops " + t.dropped : ""} `;
   }
   layout();
+  applyQuality();
 }
 
 export function mount(el, lastInfo) {
@@ -108,9 +125,11 @@ export function mount(el, lastInfo) {
     return;
   }
   el.innerHTML = `<div class="livebar">
-    <span class="muted">click a camera to enlarge · 1–4 / Esc · L / H quality · F fullscreen</span>
+    <span class="muted">click a camera to enlarge · 1–4 / Esc · L / H = all cameras · F fullscreen</span>
     <span class="spacer"></span>
-    <span class="seg" title="Low = 352×240 ~5 fps (little data) · High = 1920×1080 ~15 fps. An enlarged camera always uses High.">
+    <span id="qMixed" class="mixed" style="display:none" title="Cameras use different qualities (set per camera with L | H on each picture)">Mixed</span>
+    <span class="muted">All cameras:</span>
+    <span class="seg" title="Low = 352×240 (little data) · High = 1920×1080. Each camera also has its own L | H switch. An enlarged camera always uses High.">
       <button id="qLow">Low</button><button id="qHigh">High</button></span>
     <button id="fs">Fullscreen</button></div>
     <div id="grid"></div>`;
@@ -141,8 +160,8 @@ export function unmount() {
 export function debugState() {
   return {
     active,
-    tiles: [...tiles.values()].map(t => ({ ch: t.ch, q: t.q, w: t.canvas.width, h: t.canvas.height,
+    tiles: [...tiles.values()].map(t => ({ ch: t.ch, q: t.q, pref: prefs.get(t.ch), w: t.canvas.width, h: t.canvas.height,
       drawn: t.drawn, hidden: t.el.classList.contains("hidden") })),
   };
 }
-export { toggleSolo, setQuality };
+export { toggleSolo, setQuality, setTileQuality };

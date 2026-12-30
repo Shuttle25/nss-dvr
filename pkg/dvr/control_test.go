@@ -2,8 +2,11 @@ package dvr_test
 
 import (
 	"context"
+	"errors"
 	"testing"
 	"time"
+
+	"nssdvr/pkg/dvr"
 )
 
 func TestRecordState(t *testing.T) {
@@ -55,5 +58,32 @@ func TestSetClock(t *testing.T) {
 	s := d.Stores[len(d.Stores)-1]
 	if s.Section != "system" || s.Values.Get("time.date") != "2026/12/25" || s.Values.Get("time.time") != "08:09:10" {
 		t.Errorf("got %+v", s)
+	}
+}
+
+// Device, 2026-12-30: RecordStop while already stopped answers 304.
+func TestRecordStopWhileStoppedIsOK(t *testing.T) {
+	c, _ := settingsClient(t)
+	if err := c.RecordStop(context.Background()); err != nil {
+		t.Fatalf("304 must not be an error: %v", err)
+	}
+}
+
+// Device, 2026-12-30: RecordStart without an HDD answers 200 but recording
+// stays off, and later stores are refused with 406 "Current OSD Setup Entered".
+func TestRecordStartWithoutDiskLocksSetup(t *testing.T) {
+	c, d := settingsClient(t)
+	d.Lock()
+	d.NoDiskStartLocks = true
+	d.Unlock()
+	ctx := context.Background()
+	if err := c.RecordStart(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if st, err := c.RecordState(ctx); err != nil || st.NormalRecord {
+		t.Fatalf("state %+v %v", st, err)
+	}
+	if err := c.Store(ctx, "record", map[string]string{"general.pre_record_time": "5"}); !errors.Is(err, dvr.ErrRecording) {
+		t.Fatalf("store after locking start: %v", err)
 	}
 }

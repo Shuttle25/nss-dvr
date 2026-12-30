@@ -19,6 +19,8 @@ func main() {
 	data := flag.String("data", "pkg/dvr/testdata", "testdata directory")
 	recording := flag.Bool("recording", false, "start with recording on")
 	refuse := flag.Bool("refuse", false, "refuse stores while recording")
+	hdd := flag.Bool("hdd", false, "report a working hard disk")
+	noDiskLocks := flag.Bool("no-disk-locks", true, "without -hdd, RecordStart does not record and locks the setup (like the device)")
 	searchDay := flag.Int("search-day", 0, "answer the search for the current month with this day recorded (hour 10) for browser checks")
 	playbackAt := flag.String("playback-at", "", "serve the synthetic fixture as playback for this YYYYMMDDhhmmss time (e.g. 20261225071039)")
 	flag.Parse()
@@ -29,6 +31,7 @@ func main() {
 	}
 	d.Lock()
 	d.Recording, d.RefuseWhileRecording = *recording, *refuse
+	d.HDD, d.NoDiskStartLocks = *hdd, *noDiskLocks
 	if *searchDay > 0 {
 		now := time.Now()
 		q := fmt.Sprintf("year=%d&month=%d", now.Year(), int(now.Month()))

@@ -307,6 +307,15 @@ func (s *server) postSettings(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 		}
+		// Credentials are hidden from remote users; naming one in base or
+		// changes would let the conflict / "unchanged" answers confirm a
+		// guessed value, so such requests are refused outright (R23).
+		for _, k := range append(sortedKeys(req.Base), keys...) {
+			if secretPath(k) {
+				writeJSON(w, http.StatusForbidden, map[string]any{"error": "local-only setting", "key": k})
+				return
+			}
+		}
 	}
 
 	s.saveMu.Lock()
@@ -361,6 +370,22 @@ func (s *server) postSettings(w http.ResponseWriter, r *http.Request) {
 	warning := ""
 	restarted := false // stop -> store -> start was used
 	err = s.client.Store(ctx, section, changed)
+	if section == "system" { // attempted: the time zone may have changed
+		s.forgetZone()
+	}
+	if errors.Is(err, dvr.ErrRecording) {
+		rec, rerr := s.recordingState()
+		if rerr != nil {
+			auditAll("refused; recording state unknown")
+			writeJSON(w, http.StatusBadGateway, map[string]any{"error": stateUnknown})
+			return
+		}
+		if !rec {
+			auditAll("refused: DVR setup locked")
+			writeJSON(w, http.StatusConflict, map[string]any{"error": setupLocked})
+			return
+		}
+	}
 	if errors.Is(err, dvr.ErrRecording) {
 		if !req.RestartRecording {
 			auditAll("refused: DVR is recording")
@@ -369,6 +394,9 @@ func (s *server) postSettings(w http.ResponseWriter, r *http.Request) {
 		}
 		restarted = true
 		warning, err = s.storeWhileStopped(section, changed)
+		if section == "system" {
+			s.forgetZone()
+		}
 	}
 	// outcome carries the restart result into every response from here on.
 	outcome := map[string]any{}
@@ -475,18 +503,133 @@ func (s *server) getControl(w http.ResponseWriter, r *http.Request) {
 	alert := s.alert
 	s.mu.Unlock()
 	now := time.Now()
+	boxTZText := boxTZ(now)
+	if loc, name, err := s.dvrZoneCached(ctx); err == nil { // compare like with like
+		now = now.In(loc)
+		boxTZText = "in the DVR's zone " + name + " (box: " + boxTZText + ")"
+	}
 	writeJSON(w, http.StatusOK, map[string]any{
 		"recording": st.NormalRecord,
 		"hdd_ok":    status.HardDiskOK,
+		"hdd_raw":   status.Raw["HardDiskOK"],
 		"dvr_time":  status.Raw["CurrentTime"],
 		"box_time":  now.Format("2006/01/02 15:04:05"),
-		"box_tz":    boxTZ(now),
+		"box_tz":    boxTZText,
 		"alert":     alert,
 	})
 }
 
+const (
+	setupLocked = "the DVR refused: its setup is locked (its on-screen menu is open, or it is stuck " +
+		"after Start recording without a hard disk). Close the DVR's menu or restart the DVR, then try again"
+	stateUnknown = "the DVR refused the change, and its recording state could not be read; try again"
+	noDisk       = "no hard disk (or the disk is faulty or unformatted): the DVR would not record, " +
+		"and starting anyway locks its setup until it is restarted"
+	stateTimeout = 5 * time.Second
+	zoneRetry    = 5 * time.Minute
+)
+
+// recordingState asks the DVR whether it is recording, on its own budget
+// (the request's may be spent by then). An error means "unknown".
+func (s *server) recordingState() (bool, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), stateTimeout)
+	defer cancel()
+	st, err := s.client.RecordState(ctx)
+	return err == nil && st.NormalRecord, err
+}
+
+// refused answers a DVR refusal (ErrRecording) by what is actually going on:
+// recording (409 "recording"), a locked setup (409, restart the DVR) or
+// unknown (502). Never advises a restart for a DVR that may be recording.
+func (s *server) refused(w http.ResponseWriter, extra map[string]any) {
+	rec, err := s.recordingState()
+	body := map[string]any{}
+	status := http.StatusConflict
+	switch {
+	case err != nil:
+		body["error"], status = stateUnknown, http.StatusBadGateway
+	case rec:
+		body["error"] = "recording"
+	default:
+		body["error"] = setupLocked
+	}
+	for k, v := range extra {
+		body[k] = v
+	}
+	writeJSON(w, status, body)
+}
+
+// The DVR's zone list (system menu, [time_zone_data]) always reads
+// "GMT±HH:MM (<rule>)"; only "(Standard)" zones have a fixed offset.
+var dvrZoneRe = regexp.MustCompile(`^GMT([+-])(\d{2}):([0-5]\d) \(([^)]*)\)$`)
+
+// parseDVRZone reads the DVR's time.time_zone_data, e.g. "GMT+01:00 (Standard)".
+// Daylight-saving zones ("European DST", ...) are refused: their offset
+// changes over the year by rules this software does not know.
+func parseDVRZone(v string) (*time.Location, string, error) {
+	m := dvrZoneRe.FindStringSubmatch(strings.TrimSpace(v))
+	if m == nil {
+		return nil, "", fmt.Errorf("unknown DVR time zone %q", v)
+	}
+	if m[4] != "Standard" {
+		return nil, "", fmt.Errorf("the DVR uses a daylight-saving zone (%s); clock sync supports only Standard zones, set the clock on the DVR", v)
+	}
+	h, _ := strconv.Atoi(m[2])
+	mi, _ := strconv.Atoi(m[3])
+	if h > 14 {
+		return nil, "", fmt.Errorf("unknown DVR time zone %q", v)
+	}
+	off := h*3600 + mi*60
+	if m[1] == "-" {
+		off = -off
+	}
+	name := "GMT" + m[1] + m[2] + ":" + m[3]
+	return time.FixedZone(name, off), name, nil
+}
+
+// forgetZone drops the cached zone after any (attempted) write that may change it.
+func (s *server) forgetZone() {
+	s.mu.Lock()
+	s.dvrLoc, s.dvrTZ, s.zoneErr = nil, "", nil
+	s.zoneGen++
+	s.mu.Unlock()
+}
+
+// dvrZoneFresh reads the DVR's zone now (used by clock sync) and caches it.
+func (s *server) dvrZoneFresh(ctx context.Context) (*time.Location, string, error) {
+	s.mu.Lock()
+	gen := s.zoneGen
+	s.mu.Unlock()
+	var loc *time.Location
+	var name string
+	m, err := s.client.Menu(ctx, "system")
+	if err == nil {
+		loc, name, err = parseDVRZone(m.Values["time.time_zone_data"])
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if gen == s.zoneGen { // no write since the read began
+		s.dvrLoc, s.dvrTZ, s.zoneErr, s.zoneErrT = loc, name, err, time.Now()
+	}
+	return loc, name, err
+}
+
+// dvrZoneCached is for display: the cached zone, a recent failure, or a fresh read.
+func (s *server) dvrZoneCached(ctx context.Context) (*time.Location, string, error) {
+	s.mu.Lock()
+	loc, name, zerr, t := s.dvrLoc, s.dvrTZ, s.zoneErr, s.zoneErrT
+	s.mu.Unlock()
+	if loc != nil {
+		return loc, name, nil
+	}
+	if zerr != nil && time.Since(t) < zoneRetry {
+		return nil, "", zerr
+	}
+	return s.dvrZoneFresh(ctx)
+}
+
 // boxTZ names the box's time zone, e.g. "Europe/Berlin, CET (UTC+01:00)".
-// Clock sync sets the DVR to this local time.
+// Shown next to the box time; clock sync uses the DVR's own zone instead.
 func boxTZ(t time.Time) string {
 	abbr, _ := t.Zone()
 	out := abbr + " (UTC" + t.Format("-07:00") + ")"
@@ -496,21 +639,57 @@ func boxTZ(t time.Time) string {
 	return out
 }
 
-// statusCtx bounds Client.Status (which takes no context) by ctx.
+// statusCtx returns the DVR status, bounded by ctx. The DVR sometimes takes
+// 5-10 s to answer the first status.cgi after a pause (device, 2026-12-30),
+// then ~0.3 s. So one fetch is shared by concurrent callers, a fetch a caller
+// gave up on still completes and is kept, and a result is reused for
+// statusTTL: the page's next 4 s poll is then answered at once.
 func (s *server) statusCtx(ctx context.Context) (*dvr.Status, error) {
-	type res struct {
-		st  *dvr.Status
-		err error
+	return s.statusMaxAge(ctx, statusTTL)
+}
+
+// statusMaxAge is statusCtx accepting a cached result no older than maxAge
+// (0: always ask the DVR, e.g. right before Start recording).
+func (s *server) statusMaxAge(ctx context.Context, maxAge time.Duration) (*dvr.Status, error) {
+	s.mu.Lock()
+	if s.statusFresh != nil && time.Since(s.statusAt) < maxAge {
+		st := s.statusFresh
+		s.mu.Unlock()
+		return st, nil
 	}
-	ch := make(chan res, 1)
-	go func() { st, err := s.client.Status(); ch <- res{st, err} }()
+	f := s.statusFetch
+	if f == nil {
+		f = &statusFetch{done: make(chan struct{})}
+		s.statusFetch = f
+		go func() {
+			st, err := s.client.Status()
+			s.mu.Lock()
+			f.st, f.err = st, err
+			if err == nil {
+				s.statusFresh, s.statusAt, s.status = st, time.Now(), st
+			}
+			s.statusFetch = nil
+			s.mu.Unlock()
+			close(f.done)
+		}()
+	}
+	s.mu.Unlock()
 	select {
-	case r := <-ch:
-		return r.st, r.err
+	case <-f.done:
+		return f.st, f.err
 	case <-ctx.Done():
 		return nil, ctx.Err()
 	}
 }
+
+// statusFetch is one status.cgi request in flight; st/err are set before done closes.
+type statusFetch struct {
+	done chan struct{}
+	st   *dvr.Status
+	err  error
+}
+
+const statusTTL = 3 * time.Second
 
 func (s *server) postControl(w http.ResponseWriter, r *http.Request) {
 	var req struct {
@@ -539,24 +718,56 @@ func (s *server) postControl(w http.ResponseWriter, r *http.Request) {
 	newVal := ""
 	switch req.Action {
 	case "record_start":
+		// Device, 2026-12-30: RecordStart without an HDD answers "success",
+		// does not record, and locks the DVR's setup until a power cycle.
+		st, serr := s.statusMaxAge(ctx, 0)
+		if serr != nil {
+			s.audit(role, "control", req.Action, "", "", "not sent: could not check the hard disk: "+serr.Error())
+			writeJSON(w, http.StatusBadGateway, map[string]any{"error": "could not check the hard disk (the DVR answered too slowly); try again"})
+			return
+		}
+		if !st.HardDiskOK { // only an exact "YES" counts: a wrong refusal is harmless, a wrong Start locks the DVR
+			raw := st.Raw["HardDiskOK"]
+			s.audit(role, "control", req.Action, "", "", "refused: no hard disk (HardDiskOK="+raw+")")
+			writeJSON(w, http.StatusConflict, map[string]any{"error": noDisk + ` (the DVR reports HardDiskOK "` + raw + `")`})
+			return
+		}
 		err = s.client.RecordStart(ctx)
 	case "record_stop":
 		err = s.client.RecordStop(ctx)
 	case "clock_sync":
-		now := time.Now()
-		newVal = now.Format("2006/01/02 15:04:05")
-		err = s.client.SetClock(ctx, now)
+		// The DVR keeps local wall-clock time in its own configured zone, which
+		// need not be the box's: sync sends now as read in the DVR's zone.
+		var loc *time.Location
+		if loc, _, err = s.dvrZoneFresh(ctx); err == nil {
+			now := time.Now().In(loc)
+			newVal = now.Format("2006/01/02 15:04:05")
+			err = s.client.SetClock(ctx, now)
+		}
 	}
 	if err != nil {
 		s.audit(role, "control", req.Action, "", newVal, err.Error())
+		if errors.Is(err, dvr.ErrRecording) {
+			s.refused(w, nil)
+			return
+		}
 		dvrFail(w, err, nil)
 		return
 	}
 	s.audit(role, "control", req.Action, "", newVal, "ok")
 	if req.Action == "record_start" {
+		// The device answers 200 to Start even when it does not record, so
+		// the answer only counts once the DVR reports recording ON.
 		gen := s.alertGen()
-		if st, err := s.client.RecordState(ctx); err == nil {
-			s.sawRecording(gen, st.NormalRecord)
+		st, serr := s.client.RecordState(ctx)
+		if serr != nil {
+			writeJSON(w, http.StatusOK, map[string]any{"ok": true, "warning": "recording not confirmed: " + serr.Error()})
+			return
+		}
+		s.sawRecording(gen, st.NormalRecord)
+		if !st.NormalRecord {
+			writeJSON(w, http.StatusBadGateway, map[string]any{"error": "the DVR accepted Start but reports recording OFF"})
+			return
 		}
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"ok": true})
@@ -729,10 +940,12 @@ func (s *server) restoreBackup(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	const warn = "untested on device"
-	if err := s.client.ConfigRestore(ctx, bytes.NewReader(data)); err != nil {
+	err = s.client.ConfigRestore(ctx, bytes.NewReader(data))
+	s.forgetZone() // attempted: the restored config may carry another zone
+	if err != nil {
 		s.audit(role, "config", "restore", safety, name, err.Error())
 		if errors.Is(err, dvr.ErrRecording) {
-			writeJSON(w, http.StatusConflict, map[string]any{"error": "recording", "backup": safety, "warning": warn})
+			s.refused(w, map[string]any{"backup": safety, "warning": warn})
 			return
 		}
 		dvrFail(w, err, map[string]any{"backup": safety, "warning": warn})

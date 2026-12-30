@@ -22,6 +22,15 @@ export function cellsToRow(cells, orig = "") {
   return (((hi | low) >>> 0).toString(16)).padStart(8, "0");
 }
 
+// gridTemplate turns the DVR's cell proportions (system.motion_grid_ratio_x/_y,
+// e.g. "4,6,6,6,6,6,6,4": the outer cells are narrower) into a CSS grid track
+// list. Anything but n positive numbers gives n equal tracks.
+export function gridTemplate(ratio, n) {
+  const parts = String(ratio ?? "").split(",").map(x => x.trim());
+  const ok = parts.length === n && parts.every(x => /^\d+(\.\d+)?$/.test(x) && Number(x) > 0);
+  return ok ? parts.map(x => `${Number(x)}fr`).join(" ") : `repeat(${n}, 1fr)`;
+}
+
 // mountMotionGrid(el, {ch, section, paths}) -> cleanup
 // paths: the 8 motion_areaN paths (index = grid row); section: the settings
 // Section whose fields for those paths already exist (hidden), so the normal
@@ -58,6 +67,9 @@ export function mountMotionGrid(el, { ch, section, paths }) {
     tile.el.style.cursor = "default";
     const over = document.createElement("div");
     over.className = "mg-over";
+    const vals = section.data?.values || {};   // the DVR's real cell proportions
+    over.style.gridTemplateColumns = gridTemplate(vals["system.motion_grid_ratio_x"], COLS);
+    over.style.gridTemplateRows = gridTemplate(vals["system.motion_grid_ratio_y"], ROWS);
     const cells = [];
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
       const d = document.createElement("div");

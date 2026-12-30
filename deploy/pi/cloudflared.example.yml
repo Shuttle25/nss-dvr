@@ -1,0 +1,16 @@
+# Cloudflare Tunnel config for nssdvr-web. Copy to /etc/nssdvr/cloudflared.yml
+# and replace the three placeholders (see docs/deploy-pi.md, step 5).
+#
+# NEVER point the tunnel at the local listener (127.0.0.1:8090): it has no
+# login and allows risky settings. Only the remote listener (8091) goes here.
+
+tunnel: YOUR-TUNNEL-ID                                  # from `cloudflared tunnel create nssdvr`
+credentials-file: /etc/nssdvr/YOUR-TUNNEL-ID.json       # created by the same command
+
+ingress:
+  - hostname: dvr.example.com                           # your hostname on Cloudflare
+    service: http://127.0.0.1:8091
+    originRequest:
+      noTLSVerify: false
+      connectTimeout: 10s
+  - service: http_status:404                            # everything else

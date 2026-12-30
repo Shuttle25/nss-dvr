@@ -84,8 +84,9 @@ function mountBasic(page) {
     if (dead) return;
     rsText.textContent = ctl.recording ? "Recording: ON" : "Recording: OFF";
     rsText.className = "rs-text " + (ctl.recording ? "ok" : "err");
-    rsHdd.textContent = "Hard disk: " + (ctl.hdd_ok ? "OK" : "PROBLEM");
+    rsHdd.textContent = "Hard disk: " + (ctl.hdd_ok ? "OK" : `PROBLEM (DVR says "${ctl.hdd_raw ?? "?"}")`);
     rsHdd.className = "rs-hdd " + (ctl.hdd_ok ? "ok" : "err");
+    noDiskStart();
     if (ctl.alert) rsMsg.fn(ctl.alert, "err");
     const a = Date.parse((ctl.dvr_time || "").replace(/\//g, "-").replace(" ", "T"));
     const b = Date.parse((ctl.box_time || "").replace(/\//g, "-").replace(" ", "T"));
@@ -99,7 +100,14 @@ function mountBasic(page) {
     busyBtns.add(a);
     const btns = a === "clock_sync" ? [syncBtn()] : [bStart, bStop];
     btns.forEach(b => b && (b.disabled = true));
-    try { await action1(a, st); } finally { busyBtns.delete(a); btns.forEach(b => b && (b.disabled = false)); }
+    try { await action1(a, st); } finally { busyBtns.delete(a); btns.forEach(b => b && (b.disabled = false)); noDiskStart(); }
+  }
+  // Without a disk the DVR answers "success" to Start but does not record, and
+  // locks its setup until it is restarted (seen on the device), so Start is off.
+  function noDiskStart() {
+    const noDisk = !!ctl && !ctl.hdd_ok;
+    bStart.disabled = noDisk || busyBtns.has("record_start") || busyBtns.has("record_stop");
+    bStart.title = noDisk ? "No hard disk: the DVR cannot record, and starting would lock its setup until it is restarted" : "";
   }
   async function action1(a, st) {
     st.fn("Working…", "info");
@@ -107,6 +115,7 @@ function mountBasic(page) {
       const r = await postJSON("/api/control", { action: a });
       const body = await r.json().catch(() => ({}));
       if (!r.ok) st.fn("Failed: " + (body.error || "HTTP " + r.status), "err");
+      else if (body.warning) st.fn("Done, but " + body.warning, "warn");
       else st.fn("Done.", "ok");
     } catch (e) { st.fn("Failed: " + e.message, "err"); }
     await control();

@@ -1,0 +1,35 @@
+# nssdvr-web on the onsite box (Raspberry Pi). Installed by install.sh but NOT
+# enabled: start it by hand with `sudo systemctl enable --now nssdvr-web`.
+[Unit]
+Description=nssdvr-web (DVR live view, recordings and settings)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=nssdvr
+Group=nssdvr
+ExecStart=/usr/local/bin/nssdvr-web -config /etc/nssdvr/nssdvr.yaml
+Restart=on-failure
+RestartSec=5
+# data_dir in the config must point here (backups, audit log, clip temp files)
+StateDirectory=nssdvr
+StateDirectoryMode=0700
+
+# Hardening: the service only needs the network and its state directory.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

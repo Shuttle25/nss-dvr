@@ -36,13 +36,21 @@ type server struct {
 	saveMu      sync.Mutex // one settings save / restore / control action at a time
 	auditMu     sync.Mutex // serializes audit.log appends
 
-	mu      sync.Mutex
-	mask    uint16
-	names   []string
-	status  *dvr.Status
-	lastErr string
-	alert   string // sticky "SITE NOT RECORDING" warning, cleared once recording is seen ON
-	alertN  uint64 // bumped by every setAlert; see sawRecording
+	mu          sync.Mutex
+	mask        uint16
+	names       []string
+	status      *dvr.Status
+	lastErr     string
+	alert       string         // sticky "SITE NOT RECORDING" warning, cleared once recording is seen ON
+	alertN      uint64         // bumped by every setAlert; see sawRecording
+	dvrLoc      *time.Location // the DVR's configured time zone, cached; see dvrZoneCached
+	dvrTZ       string         // its name as the DVR shows it, e.g. "GMT+01:00"
+	zoneErr     error          // last failure to read/parse the zone, cached until zoneErrT+zoneRetry
+	zoneErrT    time.Time
+	zoneGen     uint64      // bumped by forgetZone; a read started before the bump is not cached
+	statusFresh *dvr.Status // last good status and when; see statusCtx
+	statusAt    time.Time
+	statusFetch *statusFetch // the status.cgi request in flight, if any
 }
 
 // pickMask returns the channel mask to stream: -channels, or the DVR's connected cameras.

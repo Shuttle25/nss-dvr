@@ -1,14 +1,24 @@
 #!/usr/bin/env bash
 # DVR link over USB-Ethernet while keeping internet on Wi-Fi.
-# The DVR (192.168.1.100) is reached via the cable; the default route stays on Wi-Fi
+# The DVR is reached via the cable; the default route stays on Wi-Fi
 # because this profile sets never-default + no gateway + no DNS.
 #
 # Usage: scripts/dvr-net.sh setup|up|down|status|remove
+# The DVR address comes from DVR_IP, else "host:" in ~/.nssdvr.yaml, else the
+# example 192.168.1.100. The laptop takes .200 in the DVR's /24; LOCAL_IP
+# (with /prefix) overrides that.
 set -euo pipefail
 
 CON="nss-dvr"
-LOCAL_IP="192.168.1.200/24"   # laptop address on the DVR LAN (change if taken)
-DVR_IP="192.168.1.100"
+# host: value without quotes, comment or :port
+cfg_host=$(sed -n 's/^host:[[:space:]]*["'"'"']\{0,1\}\([^"'"'"' #:]*\).*/\1/p' "${HOME}/.nssdvr.yaml" 2>/dev/null | head -n1 || true)
+DVR_IP="${DVR_IP:-${cfg_host:-192.168.1.100}}"
+if ! [[ "$DVR_IP" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]]; then
+  echo "DVR address must be an IPv4 address, got: $DVR_IP (set DVR_IP=...)" >&2
+  exit 1
+fi
+if [[ "${DVR_IP##*.}" == 200 ]]; then def_host=201; else def_host=200; fi
+LOCAL_IP="${LOCAL_IP:-${DVR_IP%.*}.${def_host}/24}"   # laptop address on the DVR LAN (change if taken)
 DVR_PORT=7000
 
 usb_ifname() {

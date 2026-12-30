@@ -14,10 +14,14 @@ import (
 // ErrRecording is returned when the DVR refuses a settings change.
 var ErrRecording = errors.New("dvr: refused, setup busy or recording")
 
-// isRecordingRefusal is the single place that recognises the DVR's refusal
-// body (HTTP 200). The real wording is unconfirmed; adjust after device tests.
+// isRecordingRefusal is the single place that recognises the DVR's refusal.
+// Verified on the device (2026-12-30): HTTP 406 with body
+// "Current OSD Setup Entered" while the DVR considers its setup busy. The
+// wording while recording is still unverified (needs an HDD); the OCX's
+// message texts are kept as a fallback.
 func isRecordingRefusal(body string) bool {
-	return strings.Contains(body, "is recording") || strings.Contains(body, "currently being accessed")
+	return strings.Contains(body, "OSD Setup Entered") ||
+		strings.Contains(body, "is recording") || strings.Contains(body, "currently being accessed")
 }
 
 // Menu reads and parses menu_<section>_t.
@@ -46,11 +50,11 @@ func (c *Client) Store(ctx context.Context, section string, changes map[string]s
 	}
 	defer resp.Body.Close()
 	b, _ := io.ReadAll(io.LimitReader(resp.Body, 1<<16))
+	if isRecordingRefusal(string(b)) { // the device answers 406, older wording 200
+		return ErrRecording
+	}
 	if resp.StatusCode != http.StatusOK {
 		return fmt.Errorf("dvr: store %s: status %d", section, resp.StatusCode)
-	}
-	if isRecordingRefusal(string(b)) {
-		return ErrRecording
 	}
 	return nil
 }

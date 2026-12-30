@@ -1,0 +1,35 @@
+# Cloudflare Tunnel for nssdvr-web's REMOTE listener (127.0.0.1:8091 only).
+# Installed by install.sh but NOT enabled: start it by hand with
+# `sudo systemctl enable --now nssdvr-tunnel` once docs/deploy-pi.md step 5 is done.
+[Unit]
+Description=Cloudflare Tunnel for nssdvr-web (remote listener)
+Wants=network-online.target
+After=network-online.target nssdvr-web.service
+Requires=nssdvr-web.service
+
+[Service]
+User=nssdvr
+Group=nssdvr
+ExecStart=/usr/local/bin/cloudflared --no-autoupdate tunnel --config /etc/nssdvr/cloudflared.yml run
+Restart=on-failure
+RestartSec=10
+StateDirectory=nssdvr
+StateDirectoryMode=0700
+Environment=HOME=/var/lib/nssdvr
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+RestrictNamespaces=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

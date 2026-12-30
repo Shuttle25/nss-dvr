@@ -55,7 +55,11 @@ func (c *Client) control(ctx context.Context, cmd string) error {
 	}
 	defer resp.Body.Close()
 	io.Copy(io.Discard, io.LimitReader(resp.Body, 1<<16))
-	if resp.StatusCode != http.StatusOK {
+	// 304 Not Modified: nothing to change, e.g. RecordStop while already
+	// stopped (verified on the device). RecordStart's 200 does not prove
+	// recording started: without an HDD it answers 200 and stays off, so
+	// callers confirm with RecordState.
+	if resp.StatusCode != http.StatusOK && resp.StatusCode != http.StatusNotModified {
 		return fmt.Errorf("dvr: %s: status %d", cmd, resp.StatusCode)
 	}
 	return nil

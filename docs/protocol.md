@@ -482,3 +482,66 @@ curl ... "http://.../monitor.cgi?channel=0001&stream=0" | \
 - **IMF is not self-contained.** Without parsing it is binary garbage. VLC will not open it directly.
 - **No HTTPS.** All traffic (including the Digest passwords) goes over HTTP.
 - **At most 2-3 simultaneous streams.** The device limits parallel connections.
+
+## 9. Verified on the device (2026-12-30)
+
+Owner-approved tests on the real NSD5004AHD-H (no HDD, 3 cameras, Dual stream mode).
+Before every write a config backup and a snapshot of all 8 menus were taken; after it,
+the menus were re-read and diffed. Raw logs are kept locally, outside the repo.
+
+### 9.1 Read-only
+
+| Check | Result |
+|---|---|
+| Menus `record network display device camera system disk backup` | all read; 187 / 1249 / 55 / 380 / 277 / 124 / 0 / 19 values. `disk` is empty without an HDD |
+| `GET /pdr_config.dat` | 343 521 bytes |
+| `monitor.cgi … StreamType=SUB`, mask 0007 | 352×240, 7 fps, ~0.33 Mbit/s per camera |
+| `monitor.cgi … StreamType=MAIN`, mask 0007 | 1920×1080, 7 fps, ~1.6 Mbit/s per camera |
+| MAIN and SUB open **at the same time**, 3 minutes | both stable, no stall > 2 s, equal frame counts. Per-camera quality (mixed MAIN/SUB tiles) is supported |
+| `status.cgi` | sometimes 5–9 s (once > 10 s) for the first request after a pause, then ~0.3 s |
+
+Both streams run at the recording fps of the cameras (7 fps here).
+
+### 9.2 Verified writes
+
+| # | Write | Reply | Diff after |
+|---|---|---|---|
+| 1 | no-op: `record general.pre_record_time=5`, `camera channel_00.brightness=50`, `system time.ntp_sync=false`, `record mode_00.channel_00.normal_use=false` | 200, empty body | 0 settings changed (nested dotted paths work) |
+| 2 | `camera channel_03.title` CAM 4 → TEST → CAM 4; `record mode_00.channel_03.normal_fps` off → 1 fps → off | 200; read-back showed TEST / 1 fps | 0 settings changed. Repeated with the Go client (`url.QueryEscape`, space as `+`): same |
+| 3a | `POST /control.cgi` `Cmd=RecordStart` without HDD | **200 `RecordStart Commnad Process Success`** (sic), but `Cmd=State` stays `NormalRecord: OFF` | 0 settings changed |
+| 3b | `Cmd=RecordStop` while not recording | **304 Not Modified**, empty body | — |
+| 4 | `system time.date=YYYY/MM/DD&time.time=hh:mm:ss` (DVR's local time) | 200 | DVR clock from +176 s to within 1 s (the DVR reports whole seconds); nothing else changed |
+
+`%2F` and `%3A` in values are decoded correctly (the Go client sends them encoded).
+
+### 9.3 Setup lock: "Current OSD Setup Entered"
+
+Right after test 3, **every** store was refused:
+
+```
+HTTP/1.1 406 Not Acceptable
+Current OSD Setup Entered
+```
+
+It lasted over 5 minutes, with no monitor attached to the DVR (nobody in its on-screen menu),
+and was cleared by a power cycle. Most likely cause: `RecordStart` without an HDD (the DVR
+probably opens an on-screen notice that nobody can close). Not reproduced on purpose.
+
+Consequences in the software:
+- a store answered with this body (any status) is `ErrRecording`;
+- the web UI refuses "Start recording" while the DVR reports no hard disk;
+- a refused save, clock sync or restore is classified by asking the DVR whether it is
+  recording: recording → "recording" (save offers stop/save/restart); not recording →
+  "setup locked" (restart the DVR); state unreadable → error, never the restart advice;
+- a Start the DVR answers 200 to but does not act on (recording stays OFF) is an error.
+
+The wording of the refusal **while recording** is still unverified (needs an HDD).
+
+### 9.4 Clock and time zone
+
+The DVR keeps local wall-clock time in its configured zone (`system time.time_zone_data`,
+e.g. `GMT+01:00 (Standard)`), which need not be the zone of the computer running the
+software. Clock sync therefore sends the current time read in the DVR's zone.
+The zone list has fixed `(Standard)` zones and daylight-saving ones (`European DST`,
+`US DST`, ...). Only `(Standard)` zones are synced; for a DST zone clock sync is refused
+(set the clock on the DVR), because the switch-over rules are not known to the software.

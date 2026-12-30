@@ -80,9 +80,11 @@ Flags: `-config`, `-host`, `-port`, `-user`, `-pass`, `-channels`, `-listen`, `-
 
 - **Live view.** One DVR connection serves all cameras, with automatic reconnect.
   H.264 is passed through without re-encoding and decoded by the browser (WebCodecs,
-  hardware accelerated). A Low/High switch selects the SUB (small) or MAIN (full HD)
-  stream; remote users default to Low to save bandwidth. Click a camera for full
-  screen; keys 1-4, Esc, F.
+  hardware accelerated). Each camera has its own L | H switch for the SUB (small)
+  or MAIN (full HD) stream, remembered per camera, so one camera can be High while
+  the others stay Low; "All cameras: Low | High" (keys L / H) sets every camera.
+  Remote users default to Low to save bandwidth. Click a camera to enlarge it
+  (always High); keys 1-4, Esc, F.
 - **Recordings.** Calendar of days with recordings, a 24 h timeline per camera,
   in-browser playback with speed control, and clip download as a standard MP4
   (H.264 remuxed, not re-encoded) that plays on phones and in VLC.
@@ -97,10 +99,16 @@ Flags: `-config`, `-host`, `-port`, `-user`, `-pass`, `-channels`, `-listen`, `-
   Only changed keys are sent, values are validated against the DVR's allowed
   lists and ranges, and a save is reported successful only after the DVR is read
   back and shows the new values. If the DVR refuses a save because it is
-  recording, the UI offers stop recording, save, restart recording.
+  recording, the UI offers stop recording, save, restart recording. If it refuses
+  while not recording ("Current OSD Setup Entered"), its setup is locked: close
+  the DVR's on-screen menu or restart the DVR.
+  "Start recording" is disabled while the DVR reports no hard disk: without one,
+  this DVR answers "success", does not record, and locks its setup until restarted.
   Saving anything in the `network` section asks you to type `CHANGE NETWORK` first.
-- **Clock.** "Sync now" sets the DVR to the box's local time. Set the box's time
-  zone to match the DVR's; the Basic page shows both clocks and the box's zone.
+- **Clock.** "Sync now" sets the DVR to the current time in the DVR's own time
+  zone (its `time_zone_data` setting), whatever zone the box is in. Daylight-saving
+  zones are refused (set the clock on the DVR). The Basic page shows the DVR clock
+  and the box clock in the DVR's zone, with the drift.
 - **Config backup.** Before every save, the full DVR config (`pdr_config.dat`) is
   downloaded and kept as a timestamped backup in `data_dir` (the newest
   `backups_keep` are kept). Restoring a backup is possible from the local listener only.
@@ -162,6 +170,13 @@ Safety model:
 - **Backup before every save**, and read-back verification after it.
 - Reading all settings is allowed on both listeners; local-only items are
   shown read-only on the remote one.
+
+## Onsite box (Raspberry Pi) and Cloudflare Tunnel
+
+`deploy/pi/` holds systemd units, a tunnel config template and an install script for
+running `nssdvr-web` on a Raspberry Pi next to the DVR, with remote access through a
+Cloudflare Tunnel pointed at the remote listener only. The script installs files and
+enables nothing. Step by step: [docs/deploy-pi.md](docs/deploy-pi.md).
 
 ## Development with the fake DVR
 

@@ -356,9 +356,12 @@ func TestControl(t *testing.T) {
 	w := do(h, "GET", "/api/control", "", nil)
 	m := decode(t, w.Body.Bytes())
 	if w.Code != 200 || m["recording"] != false || m["hdd_ok"] != false || m["dvr_time"] != "2026/12/25 07:09:50" || m["box_time"] == "" ||
-		!strings.Contains(fmt.Sprint(m["box_tz"]), "(UTC") {
+		!strings.Contains(fmt.Sprint(m["box_tz"]), "DVR's zone GMT+00:00") || !strings.Contains(fmt.Sprint(m["box_tz"]), "(UTC") {
 		t.Fatalf("%d %s", w.Code, w.Body)
 	}
+	f.Lock()
+	f.HDD = true
+	f.Unlock()
 	if w := do(h, "POST", "/api/control", `{"action":"record_start"}`, jsonHdr); w.Code != 200 {
 		t.Fatalf("start: %d %s", w.Code, w.Body)
 	}
@@ -698,7 +701,10 @@ func TestVerifyAfterRestartSurvivesRequestDeadline(t *testing.T) {
 	f.Lock()
 	f.Recording, f.RefuseWhileRecording = true, true
 	f.OnRequest = func(r *http.Request) {
-		if r.URL.Query().Get("Cmd") == "State" {
+		f.Lock()
+		restarted := len(f.Controls) > 0 && f.Controls[len(f.Controls)-1] == "RecordStart"
+		f.Unlock()
+		if restarted && r.URL.Query().Get("Cmd") == "State" {
 			cancel() // the request's deadline passes while recording restarts
 		}
 	}
@@ -722,8 +728,9 @@ func TestVerifyFailsAfterGoodRestart(t *testing.T) {
 	f.OnRequest = func(r *http.Request) {
 		f.Lock()
 		defer f.Unlock()
+		restarted := len(f.Controls) > 0 && f.Controls[len(f.Controls)-1] == "RecordStart"
 		switch {
-		case r.URL.Query().Get("Cmd") == "State":
+		case restarted && r.URL.Query().Get("Cmd") == "State":
 			stateSeen = true
 		case stateSeen && r.URL.Path == "/info.cgi":
 			f.Down = true
@@ -752,6 +759,169 @@ func TestBoxTZ(t *testing.T) {
 	if ny, err := time.LoadLocation("America/New_York"); err == nil {
 		if got := boxTZ(time.Date(2026, 12, 25, 0, 0, 0, 0, ny)); got != "America/New_York, EST (UTC-05:00)" {
 			t.Errorf("named zone: %q", got)
+		}
+	}
+}
+
+// Device, 2026-12-30: RecordStart without an HDD locks the DVR's setup, so it
+// is refused before it reaches the DVR.
+func TestRecordStartRefusedWithoutDisk(t *testing.T) {
+	s, f := testServer(t)
+	f.Lock()
+	f.NoDiskStartLocks = true
+	f.Unlock()
+	w := do(newMux(s, RoleLocal), "POST", "/api/control", `{"action":"record_start"}`, jsonHdr)
+	if w.Code != http.StatusConflict || !strings.Contains(w.Body.String(), "no hard disk") || !strings.Contains(w.Body.String(), `HardDiskOK \"NO\"`) {
+		t.Fatalf("%d %s", w.Code, w.Body)
+	}
+	f.Lock()
+	defer f.Unlock()
+	if len(f.Controls) != 0 || f.SetupLocked {
+		t.Errorf("controls %v locked %v", f.Controls, f.SetupLocked)
+	}
+	if a := auditLines(t, s); len(a) != 1 || a[0]["result"] != `refused: no hard disk (HardDiskOK=NO)` {
+		t.Errorf("audit %v", a)
+	}
+}
+
+// A locked setup while not recording is not "recording": no stop/restart offer.
+func TestSaveSetupLockedNotRecording(t *testing.T) {
+	s, f := testServer(t)
+	f.Lock()
+	f.SetupLocked = true
+	f.Unlock()
+	w := do(newMux(s, RoleLocal), "POST", "/api/settings/record", `{"changes":{"general.post_record_time":"15"}}`, jsonHdr)
+	m := decode(t, w.Body.Bytes())
+	if w.Code != http.StatusConflict || m["canRestart"] != nil || !strings.Contains(fmt.Sprint(m["error"]), "setup is locked") {
+		t.Fatalf("%d %s", w.Code, w.Body)
+	}
+	f.Lock()
+	defer f.Unlock()
+	if len(f.Controls) != 0 {
+		t.Errorf("controls %v", f.Controls)
+	}
+	if a := auditLines(t, s); len(a) != 1 || a[0]["result"] != "refused: DVR setup locked" {
+		t.Errorf("audit %v", a)
+	}
+}
+
+// An unusual zone (GMT+05:45) cannot match the box's zone by accident.
+func TestClockSyncUsesDVRZone(t *testing.T) {
+	s, f := testServer(t)
+	f.Lock()
+	f.Menus["system"] = strings.Replace(f.Menus["system"], "time_zone_data: GMT+00:00 (Standard)", "time_zone_data: GMT+05:45 (Standard)", 1)
+	f.Unlock()
+	zone := time.FixedZone("", 5*3600+45*60)
+	before := time.Now().In(zone)
+	if w := do(newMux(s, RoleLocal), "POST", "/api/control", `{"action":"clock_sync"}`, jsonHdr); w.Code != 200 {
+		t.Fatalf("%d %s", w.Code, w.Body)
+	}
+	f.Lock()
+	st := f.Stores[len(f.Stores)-1]
+	f.Unlock()
+	got, err := time.ParseInLocation("2006/01/02 15:04:05", st.Values.Get("time.date")+" "+st.Values.Get("time.time"), zone)
+	if err != nil || got.Before(before.Truncate(time.Second)) || got.Sub(before) > 5*time.Second {
+		t.Fatalf("sent %v (%v), want about %v", got, err, before)
+	}
+}
+
+// Daylight-saving zones change offset by rules we do not know: no sync.
+func TestClockSyncRefusesDSTZone(t *testing.T) {
+	s, f := testServer(t)
+	f.Lock()
+	f.Menus["system"] = strings.Replace(f.Menus["system"], "time_zone_data: GMT+00:00 (Standard)", "time_zone_data: GMT+01:00 (European DST)", 1)
+	f.Unlock()
+	w := do(newMux(s, RoleLocal), "POST", "/api/control", `{"action":"clock_sync"}`, jsonHdr)
+	if w.Code == 200 || !strings.Contains(w.Body.String(), "daylight-saving") {
+		t.Fatalf("%d %s", w.Code, w.Body)
+	}
+	f.Lock()
+	defer f.Unlock()
+	if len(f.Stores) != 0 {
+		t.Errorf("stores %v", f.Stores)
+	}
+}
+
+// A system save that changes the zone is seen by the next sync and display.
+func TestZoneCacheForgottenAfterSystemSave(t *testing.T) {
+	s, _ := testServer(t)
+	h := newMux(s, RoleLocal)
+	if w := do(h, "GET", "/api/control", "", nil); !strings.Contains(w.Body.String(), "GMT+00:00") {
+		t.Fatalf("%s", w.Body)
+	}
+	w := do(h, "POST", "/api/settings/system", `{"changes":{"time.time_zone_data":"GMT+03:00 (Standard)"}}`, jsonHdr)
+	if w.Code != 200 {
+		t.Fatalf("save %d %s", w.Code, w.Body)
+	}
+	if w := do(h, "GET", "/api/control", "", nil); !strings.Contains(w.Body.String(), "GMT+03:00") {
+		t.Fatalf("display still old zone: %s", w.Body)
+	}
+}
+
+func TestClockSyncSetupLocked(t *testing.T) {
+	s, f := testServer(t)
+	f.Lock()
+	f.SetupLocked = true
+	f.Unlock()
+	w := do(newMux(s, RoleLocal), "POST", "/api/control", `{"action":"clock_sync"}`, jsonHdr)
+	if w.Code != http.StatusConflict || !strings.Contains(w.Body.String(), "setup is locked") {
+		t.Fatalf("%d %s", w.Code, w.Body)
+	}
+}
+
+// If the recording state cannot be read after a refusal, never claim "locked,
+// restart the DVR": the DVR may be recording.
+func TestSaveRefusedStateUnknown(t *testing.T) {
+	s, f := testServer(t)
+	f.Lock()
+	f.SetupLocked = true
+	f.OnRequest = func(r *http.Request) {
+		if r.URL.Query().Get("Cmd") == "State" {
+			f.Lock()
+			f.Down = true
+			f.Unlock()
+		}
+	}
+	f.Unlock()
+	w := do(newMux(s, RoleLocal), "POST", "/api/settings/record", `{"changes":{"general.post_record_time":"15"}}`, jsonHdr)
+	if w.Code != http.StatusBadGateway || strings.Contains(w.Body.String(), "restart the DVR") || !strings.Contains(w.Body.String(), "could not be read") {
+		t.Fatalf("%d %s", w.Code, w.Body)
+	}
+	if a := auditLines(t, s); len(a) != 1 || a[0]["result"] != "refused; recording state unknown" {
+		t.Errorf("audit %v", a)
+	}
+}
+
+// A Start the DVR "accepts" but does not act on is an error, not "Done".
+func TestRecordStartNotConfirmed(t *testing.T) {
+	s, f := testServer(t)
+	f.Lock()
+	f.HDD, f.IgnoreRecordStart = true, true
+	f.Unlock()
+	w := do(newMux(s, RoleLocal), "POST", "/api/control", `{"action":"record_start"}`, jsonHdr)
+	if w.Code != http.StatusBadGateway || !strings.Contains(w.Body.String(), "recording OFF") {
+		t.Fatalf("%d %s", w.Code, w.Body)
+	}
+}
+
+func TestParseDVRZone(t *testing.T) {
+	for in, want := range map[string]int{
+		"GMT+08:00 (Standard)": 8 * 3600, "GMT-03:30 (Standard)": -(3*3600 + 1800), "GMT+05:45 (Standard)": 5*3600 + 45*60,
+		"GMT+00:00 (Standard)": 0, " GMT+14:00 (Standard) ": 14 * 3600,
+	} {
+		loc, _, err := parseDVRZone(in)
+		if err != nil {
+			t.Errorf("%q: %v", in, err)
+			continue
+		}
+		if _, off := time.Date(2026, 1, 1, 0, 0, 0, 0, loc).Zone(); off != want {
+			t.Errorf("%q: offset %d want %d", in, off, want)
+		}
+	}
+	for _, bad := range []string{"", "Berlin", "GMT+0800", "GMT+8", "GMT+8:00 (Standard)", "GMT+08:00", "GMT+99:00 (Standard)",
+		"GMT+09:75 (Standard)", "GMT+01:00 (European DST)"} {
+		if _, _, err := parseDVRZone(bad); err == nil {
+			t.Errorf("%q: want error", bad)
 		}
 	}
 }

@@ -67,6 +67,18 @@ func TestStoreRecordingRefused(t *testing.T) {
 	}
 }
 
+// Device, 2026-12-30: a locked setup answers 406 "Current OSD Setup Entered".
+func TestStoreSetupLocked406(t *testing.T) {
+	c, d := settingsClient(t)
+	d.Lock()
+	d.SetupLocked = true
+	d.Unlock()
+	err := c.Store(context.Background(), "system", map[string]string{"time.ntp_sync": "false"})
+	if !errors.Is(err, dvr.ErrRecording) {
+		t.Fatalf("err %v", err)
+	}
+}
+
 func TestConfigBackup(t *testing.T) {
 	c, _ := settingsClient(t)
 	var buf bytes.Buffer

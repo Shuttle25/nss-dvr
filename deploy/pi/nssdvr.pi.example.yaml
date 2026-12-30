@@ -1,0 +1,15 @@
+# nssdvr-web config for the onsite box. install.sh copies this to
+# /etc/nssdvr/nssdvr.yaml (mode 0640, group nssdvr) if that file does not exist.
+# Edit host/password, and set remote_password_hash before enabling the tunnel.
+
+host: 192.168.1.100        # the DVR, on the Pi's Ethernet port
+port: 7000
+username: admin
+password: "000000"         # change it on the DVR, then here
+
+listen: 127.0.0.1:8090     # local listener: SSH port-forward only, never the tunnel
+remote_listen: 127.0.0.1:8091
+# remote_password_hash: "$2a$10$..."   # nssdvr-web -hash-password
+
+data_dir: /var/lib/nssdvr  # systemd StateDirectory (backups, audit log, clip temp)
+backups_keep: 50
